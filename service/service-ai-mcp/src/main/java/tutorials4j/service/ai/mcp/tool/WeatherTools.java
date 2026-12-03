@@ -5,6 +5,7 @@ import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.stereotype.Component;
 import tutorials4j.service.ai.mcp.mdoel.WeatherRequest;
 import tutorials4j.service.ai.mcp.mdoel.WeatherResponse;
+import tutorials4j.toolkit.core.util.SecurityUtils;
 
 /**
  * TODO
@@ -19,6 +20,7 @@ public class WeatherTools {
     if (city == null) {
       return "请提供城市名称";
     }
+    log.info("=== 登录用户：{} === ", SecurityUtils.getAccount());
     return switch (city) {
       case "北京" -> "北京: 晴, 25°C";
       case "上海" -> "上海: 多云, 22°C";
@@ -30,6 +32,7 @@ public class WeatherTools {
   @McpTool(name = "queryWeatherByCityDate", description = "根据城市和日期获取天气信息")
   public WeatherResponse queryWeatherByCityDate(WeatherRequest request) {
     log.info("query weather for city:{}", request);
+    log.info("=== 登录用户：{} === ", SecurityUtils.getAccount());
     try {
       // 模拟调用api
       Thread.sleep(2000);

@@ -1,12 +1,14 @@
-@host = http://localhost:9804/session
+@host = http://localhost:9801/api/ai/session
 
 ### 1. 创建会话
 POST {{host}}
-X-User: alice
+Authorization: Bearer v8vnV0EoUPfT5GHzuODdzxEX8ELdGsXNJNP3n0NqEZ5LmAp0BPFMyqaDl8it
+satoken: 5c673184-f315-4256-a78a-0534e96c81dc
 
 ### 2. 第一轮对话
-POST {{host}}/ff65a4b2-2b1e-43c6-bddb-cd8b1ba3310f/chat
-X-User: alice
+POST {{host}}/78a2a4d8-5c40-4caa-a069-342221161c62/chat
+Authorization: Bearer v8vnV0EoUPfT5GHzuODdzxEX8ELdGsXNJNP3n0NqEZ5LmAp0BPFMyqaDl8it
+satoken: 5c673184-f315-4256-a78a-0534e96c81dc
 Content-Type: application/json
 
 {
@@ -14,8 +16,9 @@ Content-Type: application/json
 }
 
 ### 3. 第二轮对话
-POST {{host}}/ff65a4b2-2b1e-43c6-bddb-cd8b1ba3310f/chat
-X-User: alice
+POST {{host}}/78a2a4d8-5c40-4caa-a069-342221161c62/chat
+Authorization: Bearer v8vnV0EoUPfT5GHzuODdzxEX8ELdGsXNJNP3n0NqEZ5LmAp0BPFMyqaDl8it
+satoken: 5c673184-f315-4256-a78a-0534e96c81dc
 Content-Type: application/json
 
 {
@@ -23,10 +26,12 @@ Content-Type: application/json
 }
 
 ### 4. 会话历史查询
-GET {{host}}/ff65a4b2-2b1e-43c6-bddb-cd8b1ba3310f/history
-X-User: alice
+GET {{host}}/78a2a4d8-5c40-4caa-a069-342221161c62/history
+Authorization: Bearer v8vnV0EoUPfT5GHzuODdzxEX8ELdGsXNJNP3n0NqEZ5LmAp0BPFMyqaDl8it
+satoken: 5c673184-f315-4256-a78a-0534e96c81dc
 
 
 ### 5. 异常
-GET {{host}}/ff65a4b2-2b1e-43c6-bddb-cd8b1ba3310f/history
-X-User: alice1
+GET {{host}}/78a2a4d8-5c40-4caa-a069-342221161c62/history
+Authorization: Bearer v8vnV0EoUPfT5GHzuODdzxEX8ELdGsXNJNP3n0NqEZ5LmAp0BPFMyqaDl8it1111
+satoken: 5c673184-f315-4256-a78a-0534e96c81dc

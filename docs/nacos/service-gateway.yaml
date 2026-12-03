@@ -35,6 +35,13 @@ spring:
               filters:
                 - StripPrefix=2
 
+            - id: service-ai
+              uri: lb://service-ai
+              predicates:
+                - Path=/api/ai/**
+              filters:
+                - StripPrefix=2
+
             - id: service-ai-mcp
               uri: lb://service-ai-mcp
               predicates:

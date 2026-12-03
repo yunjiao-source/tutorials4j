@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import tutorials4j.service.ai.support.ChatFacade;
 import tutorials4j.service.ai.support.ChatFacadeCache;
+import tutorials4j.toolkit.core.util.SecurityUtils;
 
 /**
  * TODO
@@ -31,6 +32,8 @@ public class ClientController {
 
   @GetMapping("/call-tool")
   public Object callTool(@RequestParam("city") String city) {
+    log.info("=== 登录用户：{} === ", SecurityUtils.getAccount());
+
     String toolName = "getWeather";
     Map<String, Object> param = Map.of("city", city);
 
@@ -56,6 +59,7 @@ public class ClientController {
 
   @GetMapping("/chat")
   public String chat(@RequestParam("query") String query) {
+    log.info("=== 登录用户：{} === ", SecurityUtils.getAccount());
     log.info("chat request => {}", query);
 
     return getChatFacade().client().prompt().user(query).call().content();

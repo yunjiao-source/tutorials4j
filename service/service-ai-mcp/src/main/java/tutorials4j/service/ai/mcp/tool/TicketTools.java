@@ -28,6 +28,7 @@ public class TicketTools {
   // 纯函数式工具：输入 → 处理 → 返回结果，完全无会话依赖
   @McpTool(name = "create_ticket", description = "根据标题创建工单")
   public Ticket createTicket(@McpToolParam(description = "工单标题") String title) {
+    log.info("=== 登录用户：{} === ", SecurityUtils.getAccount());
     // 业务逻辑：可直接返回对象，框架自动序列化
     return ticketService.create(title);
   }

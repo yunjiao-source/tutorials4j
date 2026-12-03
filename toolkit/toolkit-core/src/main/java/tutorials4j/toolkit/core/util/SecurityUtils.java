@@ -31,6 +31,10 @@ public interface SecurityUtils {
     return getAccountOptional().orElse(null);
   }
 
+  static String getAccountEmptyIfNull() {
+    return getAccountOptional().orElse("");
+  }
+
   static boolean isAuthenticated() {
     return getAuthenticationOptional()
         .filter(Authentication::isAuthenticated)

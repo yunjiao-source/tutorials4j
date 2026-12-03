@@ -1,13 +1,19 @@
-@host = http://localhost:9804/client
+@host = http://localhost:9801/api/ai/client
 
 ### 1. call-tool
 GET {{host}}/call-tool?city=北京
 Accept: application/json
+Authorization: Bearer v8vnV0EoUPfT5GHzuODdzxEX8ELdGsXNJNP3n0NqEZ5LmAp0BPFMyqaDl8it
+satoken: 5c673184-f315-4256-a78a-0534e96c81dc
 
 ### 1. chat
 GET {{host}}/chat?query=2026-11-25日武汉市洪山区东亭街道天气如何？
 Accept: application/json
+Authorization: Bearer v8vnV0EoUPfT5GHzuODdzxEX8ELdGsXNJNP3n0NqEZ5LmAp0BPFMyqaDl8it
+satoken: 5c673184-f315-4256-a78a-0534e96c81dc
 
 ### 2. chat
 GET {{host}}/chat?query=南京天气如何？
 Accept: application/json
+Authorization: Bearer v8vnV0EoUPfT5GHzuODdzxEX8ELdGsXNJNP3n0NqEZ5LmAp0BPFMyqaDl8it
+satoken: 5c673184-f315-4256-a78a-0534e96c81dc
