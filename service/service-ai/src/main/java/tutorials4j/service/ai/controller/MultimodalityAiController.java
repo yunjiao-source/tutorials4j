@@ -44,18 +44,12 @@ public class MultimodalityAiController {
     return Map.of("completion", content);
   }
 
-  /**
-   * openid的配置参数： openai: api-key: ${DS_API_KEY} base-url: https://api.deepseek.com chat: options:
-   * model: deepseek-flash 所以还是调用的deepSeek大模型，跟openai没有任何关系
-   *
-   * @return
-   */
-  @GetMapping("openai")
-  public Map<String, String> openai() {
+  @GetMapping("dashscope")
+  public Map<String, String> dashscope() {
 
     String content =
         chatFacadeCache
-            .getOpenai()
+            .getDashScope()
             .client()
             .prompt()
             .user(

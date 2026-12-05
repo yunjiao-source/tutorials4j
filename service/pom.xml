@@ -22,6 +22,7 @@
         <module>service-test</module>
         <module>service-ai</module>
         <module>service-ai-mcp</module>
+        <module>service-ai-rag</module>
     </modules>
 
     <build>

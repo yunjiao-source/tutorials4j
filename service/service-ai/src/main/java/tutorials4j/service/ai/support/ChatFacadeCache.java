@@ -77,6 +77,23 @@ public class ChatFacadeCache {
     return getChatFacade(ModelType.openai, chatClientName, chatClientBuilderCustomizer);
   }
 
+  public ChatFacade getDashScope() {
+    return getDashScope(DEFAULT_CHART_CLIENT_NAME, ChatClientBuilderCustomizer.NOOP);
+  }
+
+  public ChatFacade getDashScope(String chatClientName) {
+    return getDashScope(chatClientName, ChatClientBuilderCustomizer.NOOP);
+  }
+
+  public ChatFacade getDashScope(ChatClientBuilderCustomizer chatClientBuilderCustomizer) {
+    return getDashScope(DEFAULT_CHART_CLIENT_NAME, chatClientBuilderCustomizer);
+  }
+
+  public ChatFacade getDashScope(
+      String chatClientName, ChatClientBuilderCustomizer chatClientBuilderCustomizer) {
+    return getChatFacade(ModelType.dashscope, chatClientName, chatClientBuilderCustomizer);
+  }
+
   public ChatFacade getDeepSeek() {
     return getOpenai(DEFAULT_CHART_CLIENT_NAME, ChatClientBuilderCustomizer.NOOP);
   }

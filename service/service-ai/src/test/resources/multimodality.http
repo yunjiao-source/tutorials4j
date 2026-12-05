@@ -4,6 +4,6 @@
 GET {{host}}/deepseek
 Accept: application/json
 
-### 2. openai
-GET {{host}}/deepseek
+### 2. dashscope
+GET {{host}}/dashscope
 Accept: application/json

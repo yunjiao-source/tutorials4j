@@ -56,6 +56,10 @@ spring:
       api-key: ${DS_API_KEY}
       chat:
         model: deepseek-flash
+    dashscope:
+      api-key: ${BL_API_KEY}
+      chat:
+        model: qwen4-max
 
     mcp:
       client:

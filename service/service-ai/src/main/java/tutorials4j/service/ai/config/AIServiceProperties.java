@@ -13,5 +13,5 @@ import tutorials4j.toolkit.core.constant.PropertyConsts;
 @Data
 @ConfigurationProperties(prefix = PropertyConsts.PROPERTY_SERVICE_AI)
 public class AIServiceProperties {
-  private ModelType defaultModelType = ModelType.deepseek;
+  private ModelType defaultModelType = ModelType.dashscope;
 }

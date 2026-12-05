@@ -10,5 +10,7 @@ public enum ModelType {
   openai,
   anthropic,
 
-  ollama
+  ollama,
+
+  dashscope,
 }
