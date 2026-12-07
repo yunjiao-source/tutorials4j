@@ -47,7 +47,7 @@
     </issueManagement>
 
     <properties>
-        <iter.version>v1</iter.version>
+        <tutorials4j.version>v1</tutorials4j.version>
         <java.version>21</java.version>
         <!--        <skipTests>true</skipTests>-->
         <maven.compiler.release>${java.version}</maven.compiler.release>
@@ -68,7 +68,7 @@
         <spring-ai.version>2.1.0</spring-ai.version>
         <alibaba-cloud.version>2025.1.0.0</alibaba-cloud.version>
         <spring-ai-alibaba.version>2.1.0.1</spring-ai-alibaba.version>
-        <revision>${springboot.version}-${iter.version}</revision>
+        <revision>${springboot.version}-${tutorials4j.version}</revision>
 
         <javafaker.version>1.0.2</javafaker.version>
         <commons-io.version>2.21.0</commons-io.version>
