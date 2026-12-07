@@ -1,0 +1,10 @@
+@host = http://localhost:9806/text-splitter
+
+### 1. markdown-header-text-splitter
+GET {{host}}/markdown-header-text-splitter
+Accept: application/json
+
+
+### 1. word-header-text-splitter
+GET {{host}}/word-header-text-splitter
+Accept: application/json

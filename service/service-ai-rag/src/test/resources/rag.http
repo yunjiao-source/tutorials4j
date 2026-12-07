@@ -1,5 +1,0 @@
-@host = http://localhost:9806/rag
-
-### 1.
-GET {{host}}/read?path=D:\code\tutorials4j\service\service-ai-rag\src\main\resources\RAG材料\汽车用户手册（2023年版）.pdf
-Accept: application/json

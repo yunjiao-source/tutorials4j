@@ -47,9 +47,9 @@
     </issueManagement>
 
     <properties>
-        <revision>4.2.0.1</revision>
+        <iter.version>v1</iter.version>
         <java.version>21</java.version>
-        <skipTests>true</skipTests>
+        <!--        <skipTests>true</skipTests>-->
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -68,6 +68,7 @@
         <spring-ai.version>2.1.0</spring-ai.version>
         <alibaba-cloud.version>2025.1.0.0</alibaba-cloud.version>
         <spring-ai-alibaba.version>2.1.0.1</spring-ai-alibaba.version>
+        <revision>${springboot.version}-${iter.version}</revision>
 
         <javafaker.version>1.0.2</javafaker.version>
         <commons-io.version>2.21.0</commons-io.version>
