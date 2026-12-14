@@ -37,6 +37,10 @@
             <version>2.2.0-M2</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-starter-mcp-registry</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

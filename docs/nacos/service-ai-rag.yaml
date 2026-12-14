@@ -1,2 +1,25 @@
 spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tutorials4j
+    username: postgres
+    password: postgres
   ai:
+    vectorstore:
+      pgvector:
+        # 向量索引类型
+        index-type: HNSW
+        # 距离度量，余弦值
+        distance-type: COSINE_DISTANCE
+        # 向量维度
+        dimensions: 1024
+        # 批量处理大小
+        max-document-batch-size: 9
+        # 启动时是否自动创建表
+        initialize-schema: true
+        # 创建的表名
+        table-name: vector_st
+
+    dashscope:
+      api-key: ${BL_API_KEY}
+      chat:
+        model: qwen4-max

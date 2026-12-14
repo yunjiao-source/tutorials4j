@@ -29,3 +29,16 @@ spring:
         group: DEFAULT_GROUP
         username: ${TUTORIALS4J_NACOS_USERNAME:nacos}
         password: ${TUTORIALS4J_NACOS_PASSWORD:nacos}
+
+  ai:
+    alibaba:
+      mcp:
+        nacos:
+          server-addr: ${TUTORIALS4J_NACOS_ADDR:127.0.0.1:8848}  # Nacos 服务器地址
+          namespace: ${TUTORIALS4J_NACOS_NAMESPACE:public}            # 命名空间 (建议为 MCP 创建独立命名空间)
+          username: ${TUTORIALS4J_NACOS_USERNAME:nacos}
+          password: ${TUTORIALS4J_NACOS_PASSWORD:nacos}
+          register:
+            enabled: true              # 开启自动注册
+            service-group: mcp-server  # 在 Nacos 中的分组
+            service-name: custom-mcp-server # 注册的服务名 (通常与 MCP server name 一致)

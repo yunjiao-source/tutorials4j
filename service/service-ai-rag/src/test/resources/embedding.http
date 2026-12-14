@@ -1,0 +1,10 @@
+@host = http://localhost:9806/embedding
+
+### test
+GET {{host}}/test
+Accept: application/json
+
+
+### embed
+GET {{host}}/embed?filePath=Java工程师成神之路.pdf
+Accept: application/json
