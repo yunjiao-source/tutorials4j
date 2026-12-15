@@ -37,7 +37,7 @@ public class TextSplitterController {
 
   @GetMapping("token-text-splitter")
   public List<Document> tokenTextSplitter(@RequestParam("path") String path) {
-    Resource res = new ClassPathResource("RAG材料\\Java工程师成神之路.pdf");
+    Resource res = new ClassPathResource("files\\Java工程师成神之路.pdf");
     try {
       // 加载文档
       List<Document> documents = factory.read(res.getFile());
@@ -55,7 +55,7 @@ public class TextSplitterController {
 
   @GetMapping("recursive-character-text-splitter")
   public List<Document> recursiveCharacterTextSplitter() {
-    Resource res = new ClassPathResource("RAG材料\\Java工程师成神之路.pdf");
+    Resource res = new ClassPathResource("files\\Java工程师成神之路.pdf");
     try {
       // 加载文档
       List<Document> documents = factory.read(res.getFile());
@@ -72,7 +72,7 @@ public class TextSplitterController {
 
   @GetMapping("sentence-splitter")
   public List<Document> sentenceSplitter(@RequestParam("path") String path) {
-    Resource res = new ClassPathResource("RAG材料\\Java工程师成神之路.pdf");
+    Resource res = new ClassPathResource("files\\Java工程师成神之路.pdf");
     try {
       // 加载文档
       List<Document> documents = factory.read(res.getFile());
@@ -89,7 +89,7 @@ public class TextSplitterController {
 
   @GetMapping("markdown-header-text-splitter")
   public List<Document> markdownHeaderTextSplitter() {
-    Resource res = new ClassPathResource("RAG材料\\父子分片.md");
+    Resource res = new ClassPathResource("files\\父子分片.md");
     try {
       // 加载文档
       List<Document> documents = factory.read(res.getFile());
@@ -104,7 +104,7 @@ public class TextSplitterController {
 
   @GetMapping("word-header-text-splitter")
   public List<Document> wordHeaderTextSplitter() {
-    Resource res = new ClassPathResource("RAG材料\\员工考勤休假管理标准.docx");
+    Resource res = new ClassPathResource("files\\员工考勤休假管理标准.docx");
     try {
       // 加载文档
       List<Document> documents = factory.read(res.getFile());

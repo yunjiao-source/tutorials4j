@@ -39,7 +39,7 @@ public class JsonToolkitAutoConfiguration {
   @Bean
   JacksonUtils jackson2Utils(ObjectMapperCreator objectMapperCreator) {
     log.trace("[TOOLKIT-JSON] Jackson2 Utils");
-    JacksonUtils.instance.setObjectMapper(objectMapperCreator.getInstance());
+    JacksonUtils.instance.setObjectMapper(objectMapperCreator.getObjectMapper());
     return JacksonUtils.instance;
   }
 

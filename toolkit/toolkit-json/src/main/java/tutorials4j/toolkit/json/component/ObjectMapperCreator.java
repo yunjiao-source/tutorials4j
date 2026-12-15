@@ -1,6 +1,7 @@
 package tutorials4j.toolkit.json.component;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import tools.jackson.databind.DefaultTyping;
 import tools.jackson.databind.ObjectMapper;
@@ -17,7 +18,7 @@ import tutorials4j.toolkit.core.function.BeanCreator;
  */
 @RequiredArgsConstructor
 public class ObjectMapperCreator implements BeanCreator<ObjectMapper> {
-  private final ObjectMapper objectMapper;
+  @Getter private final ObjectMapper objectMapper;
   private final JsonTypeWhiteListLoader jsonTypeWhiteListLoader;
 
   private ObjectMapper instance;

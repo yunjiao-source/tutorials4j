@@ -84,9 +84,10 @@ public class OverlapParagraphTextSplitter extends TextSplitter {
 
     List<Document> result = new ArrayList<>();
     for (Document doc : documents) {
+      Document.Builder builder = doc.mutate();
       List<String> chunks = splitText(doc.getText());
       for (String chunk : chunks) {
-        result.add(new Document(chunk));
+        result.add(builder.text(chunk).build());
       }
     }
     return result;

@@ -1,4 +1,4 @@
-package tutorials4j.service.ai.rag.util;
+package tutorials4j.service.ai.rag.cleaner;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -48,7 +48,7 @@ public class DocumentCleaner {
 
               text = String.join("\n", seen);
 
-              return new Document(text);
+              return doc.mutate().text(text).build();
             })
         .collect(Collectors.toList());
   }

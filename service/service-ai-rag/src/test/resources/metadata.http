@@ -1,0 +1,11 @@
+@host = http://localhost:9806
+
+### retrieve
+GET {{host}}/metadata/retrieve?query=什么是redis&fileName=XXX.pdf
+Accept: application/json
+
+
+### retrieve-advisor
+GET {{host}}/metadata/retrieve-advisor?query=什么是redis&fileName=XXX.pdf
+Accept: application/json
+

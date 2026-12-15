@@ -6,15 +6,15 @@ import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import tutorials4j.service.ai.rag.cleaner.DocumentCleaner;
 import tutorials4j.service.ai.rag.embedding.EmbeddingService;
 import tutorials4j.service.ai.rag.reader.DocumentReaderFactory;
-import tutorials4j.service.ai.rag.splitter.OverlapParagraphTextSplitter;
-import tutorials4j.service.ai.rag.util.DocumentCleaner;
 
 /**
  * TODO
@@ -38,8 +38,8 @@ public class EmbeddingController {
   }
 
   @GetMapping("embed")
-  public String embed(String filePath) {
-    Resource res = new ClassPathResource("RAG材料\\" + filePath);
+  public String embed(String fileName) {
+    Resource res = new ClassPathResource("files\\" + fileName);
     List<Document> documents;
     try {
       documents = factory.read(res.getFile());
@@ -47,15 +47,21 @@ public class EmbeddingController {
       throw new RuntimeException(e);
     }
 
+    TokenTextSplitter splitter =
+        TokenTextSplitter.builder()
+            .withChunkSize(1000)
+            .withMinChunkSizeChars(350)
+            .withChunkOverlap(50) // 增加块间重叠，提升连贯性
+            .withKeepSeparator(true)
+            .withMinChunkLengthToEmbed(10)
+            .withMaxNumChunks(5000)
+            .withPunctuationMarks(List.of('。', '？', '！', '；', '\n')) // 关键：加入中文标点
+            .build();
+
     // 清洗并分段
     List<Document> allChunkedDocuments =
         DocumentCleaner.cleanDocuments(documents).stream()
-            .flatMap(
-                document -> {
-                  OverlapParagraphTextSplitter splitter =
-                      new OverlapParagraphTextSplitter(1000, 50);
-                  return splitter.split(document).stream();
-                })
+            .flatMap(document -> splitter.split(document).stream())
             .collect(Collectors.toList());
 
     // 向量化并存储

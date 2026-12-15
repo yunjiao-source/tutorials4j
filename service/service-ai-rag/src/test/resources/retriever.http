@@ -1,0 +1,23 @@
+@host = http://localhost:9806/retriever
+
+### query
+GET {{host}}/query?query=什么是Mybatis&threshold=0.5
+Accept: application/json
+
+### retrieve
+GET {{host}}/retrieve?query=什么是redis&threshold=0.5
+Accept: application/json
+
+
+### retrieve
+GET {{host}}/retrieve?query=什么是面向对象&threshold=0.7
+Accept: application/json
+
+### advisor
+GET {{host}}/advisor?query=什么是redis
+Accept: application/json
+
+
+### advisor
+GET {{host}}/advisor?query=什么是面向对象
+Accept: application/json

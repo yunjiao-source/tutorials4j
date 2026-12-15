@@ -1,0 +1,14 @@
+@host = http://localhost:9806
+
+### router1
+GET {{host}}/router/route?query=什么是redis
+Accept: application/json
+
+### router2
+GET {{host}}/router/route?query=订单#0001是否付款？
+Accept: application/json
+
+### query
+GET {{host}}/router/query?question=订单#0001是否付款？
+Accept: application/json
+

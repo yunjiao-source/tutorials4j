@@ -1,0 +1,13 @@
+@host = http://localhost:9806
+
+### embed
+GET {{host}}/embedding/embed?fileName=MyBatis-3-User-Guide-Simplified-Chinese.pdf
+Accept: application/json
+
+### chat1
+GET {{host}}/rewrite/chat1?query=什么是MyBatis
+Accept: application/json
+
+### chat2
+GET {{host}}/rewrite/chat2?query=什么是MyBatis
+Accept: application/json
