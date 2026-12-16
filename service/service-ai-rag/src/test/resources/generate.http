@@ -1,0 +1,7 @@
+@host = http://localhost:9806
+
+### sql
+GET {{host}}/generate/sql?query=查询部门1001及子部门下所有的员工
+Accept: application/json
+
+

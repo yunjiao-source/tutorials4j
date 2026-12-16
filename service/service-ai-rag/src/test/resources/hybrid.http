@@ -1,0 +1,22 @@
+@host = http://localhost:9806
+
+### write
+GET {{host}}/hybrid/write?fileName=MyBatis-3-User-Guide-Simplified-Chinese.pdf
+Accept: application/json
+
+### searchFromEs
+GET {{host}}/hybrid/searchFromEs?keyword=Mybatis的命名空间是什么
+Accept: application/json
+
+### searchFromVector
+GET {{host}}/hybrid/searchFromVector?keyword=Mybatis的命名空间是什么
+Accept: application/json
+
+### searchFromHybrid
+GET {{host}}/hybrid/searchFromHybrid?keyword=Mybatis的命名空间是什么
+Accept: application/json
+
+### chatToHybrid
+GET {{host}}/hybrid/chatToHybrid?keyword=Mybatis的命名空间是什么
+Accept: application/json
+

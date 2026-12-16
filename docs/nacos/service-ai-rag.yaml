@@ -3,6 +3,10 @@ spring:
     url: jdbc:postgresql://localhost:5432/tutorials4j
     username: postgres
     password: postgres
+  elasticsearch:
+    uris: http://localhost:9200
+    username: elastic
+    password: elastic
   ai:
     vectorstore:
       pgvector:
