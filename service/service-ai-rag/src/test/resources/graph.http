@@ -1,0 +1,17 @@
+@host = http://localhost:9806
+
+### init
+GET {{host}}/graph/init
+Accept: application/json
+
+### ask
+GET {{host}}/graph/ask?movieName=英雄
+Accept: application/json
+
+
+### ask2
+GET {{host}}/graph/ask?movieName=一个都不能少
+Accept: application/json
+
+
+

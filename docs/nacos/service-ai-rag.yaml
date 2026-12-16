@@ -1,4 +1,9 @@
 spring:
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: neo4jneo4j
   datasource:
     url: jdbc:postgresql://localhost:5432/tutorials4j
     username: postgres
