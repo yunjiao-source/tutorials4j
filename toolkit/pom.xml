@@ -35,6 +35,7 @@
         <module>toolkit-xxl-job</module>
         <module>toolkit-http-service</module>
         <module>toolkit-aop</module>
+        <module>toolkit-oss</module>
     </modules>
 
 </project>

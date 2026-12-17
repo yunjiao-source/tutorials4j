@@ -1,0 +1,13 @@
+@host = http://localhost:9899/oss
+### upload
+POST {{host}}/upload
+Accept: application/json
+
+
+### download
+GET {{host}}/download/2133380074244804608
+Accept: application/json
+
+### query
+GET {{host}}/query/2133380074244804608
+Accept: application/json

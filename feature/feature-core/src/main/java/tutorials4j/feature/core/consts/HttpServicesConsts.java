@@ -10,4 +10,6 @@ public interface HttpServicesConsts {
   String GROUP_BASIC = "basic";
 
   String GROUP_UPMS = "upms";
+
+  String GROUP_OSS = "oss";
 }

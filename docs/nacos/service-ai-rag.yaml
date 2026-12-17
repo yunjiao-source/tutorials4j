@@ -1,4 +1,10 @@
 spring:
+  minio:
+    url: http://localhost:9000
+    accessKey: minioadmin
+    secretKey: minioadmin
+    bucketName: rag-test
+    endpoint: http://localhost:9000
   neo4j:
     uri: bolt://localhost:7687
     authentication:

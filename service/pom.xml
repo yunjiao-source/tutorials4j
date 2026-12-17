@@ -19,6 +19,7 @@
         <module>service-gateway</module>
         <module>service-uaa</module>
         <module>service-system</module>
+        <module>service-oss</module>
         <module>service-test</module>
         <module>service-ai</module>
         <module>service-ai-mcp</module>

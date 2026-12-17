@@ -17,7 +17,7 @@ spring:
       - optional:nacos:redis.yaml?group=common
       - optional:nacos:mq.yaml?group=common
       - optional:nacos:cache.yaml?group=common
-      - optional:nacos:security.yaml?group=common
+#      - optional:nacos:security.yaml?group=common
       - optional:nacos:${spring.application.name}.yaml?group=service
 
 

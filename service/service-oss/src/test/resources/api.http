@@ -1,0 +1,24 @@
+@host = http://localhost:9807/oss
+
+### upload
+POST {{host}}/upload/single
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="demo.jpg"
+Content-Type: application/octet-stream
+
+< ./demo.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="isImageType"
+
+true
+--WebAppBoundary--
+
+### download
+GET {{host}}/download/2133380074244804608
+Accept: application/json
+
+### query
+GET {{host}}/query/2133380074244804608
+Accept: application/json

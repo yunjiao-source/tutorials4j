@@ -6,6 +6,9 @@ package tutorials4j.toolkit.core.constant;
  * @author YunJiao Yang
  */
 public interface PropertyConsts {
+  /** 功能开关属性名 */
+  String PROPERTY_ENABLED = "enabled";
+
   /** toolkit */
   String PROPERTY_TUTORIALS4J = "tutorials4j";
 
@@ -14,6 +17,8 @@ public interface PropertyConsts {
   String PROPERTY_TOOLKIT_IP2REGION = PROPERTY_TOOLKIT + ".ip2region";
 
   String PROPERTY_TOOLKIT_XXL_JOB = PROPERTY_TOOLKIT + ".xxl-job";
+
+  String PROPERTY_TOOLKIT_OSS = PROPERTY_TOOLKIT + ".oss";
 
   /** security */
   String PROPERTY_TOOLKIT_SECURITY = PROPERTY_TOOLKIT + ".security";

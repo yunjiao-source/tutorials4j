@@ -27,6 +27,11 @@
         <module>feature-basic-service</module>
         <module>feature-basic-web</module>
         <module>feature-basic-api</module>
+
+        <module>feature-oss-api</module>
+        <module>feature-oss-entity</module>
+        <module>feature-oss-service</module>
+        <module>feature-oss-web</module>
     </modules>
 
 </project>

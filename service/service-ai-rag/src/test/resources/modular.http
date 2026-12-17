@@ -1,0 +1,6 @@
+@host = http://localhost:9806
+
+### retriever
+GET {{host}}/modular/retriever?query=什么是Mybatis
+Accept: application/json
+
