@@ -1,10 +1,4 @@
 spring:
-  minio:
-    url: http://localhost:9000
-    accessKey: minioadmin
-    secretKey: minioadmin
-    bucketName: rag-test
-    endpoint: http://localhost:9000
   neo4j:
     uri: bolt://localhost:7687
     authentication:
@@ -38,3 +32,20 @@ spring:
       api-key: ${BL_API_KEY}
       chat:
         model: qwen4-max
+
+dromara:
+  x-file-storage: #文件存储配置
+    default-platform: minio-1 #默认使用的存储平台
+    thumbnail-suffix: ".min.jpg" #缩略图后缀，例如【.min.jpg】【.png】
+    #对应平台的配置写在这里，注意缩进要对齐
+
+    # MinIO
+    minio:
+      - platform: minio-1 # 存储平台标识
+        enable-storage: true  # 启用存储
+        access-key: minio
+        secret-key: miniominio
+        end-point: http://localhost:9000/ #服务端地址
+        bucket-name: rag
+        domain: "" # 访问域名，注意“/”结尾，例如：http://minio.abc.com/abc/
+#        base-path: test/ # 基础路径

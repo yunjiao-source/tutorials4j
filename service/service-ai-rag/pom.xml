@@ -19,6 +19,11 @@
             <artifactId>assembly-resource-service-starter</artifactId>
             <version>${revision}</version>
         </dependency>
+        <dependency>
+            <groupId>yunjiao-source.tutorials4j.toolkit</groupId>
+            <artifactId>toolkit-oss</artifactId>
+            <version>${revision}</version>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.ai</groupId>

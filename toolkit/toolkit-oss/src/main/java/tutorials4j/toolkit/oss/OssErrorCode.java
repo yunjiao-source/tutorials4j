@@ -1,4 +1,4 @@
-package tutorials4j.feature.oss.exception;
+package tutorials4j.toolkit.oss;
 
 import tutorials4j.toolkit.core.exception.ErrorCode;
 
@@ -7,13 +7,13 @@ import tutorials4j.toolkit.core.exception.ErrorCode;
  *
  * @author YunJiao Yang
  */
-public enum OssFeatureErrorCode implements ErrorCode {
+public enum OssErrorCode implements ErrorCode {
   FILE_UPLOAD_OSS_FAIL("文件上传失败"),
   ;
 
   private final String message;
 
-  OssFeatureErrorCode(String message) {
+  OssErrorCode(String message) {
     this.message = message;
   }
 
