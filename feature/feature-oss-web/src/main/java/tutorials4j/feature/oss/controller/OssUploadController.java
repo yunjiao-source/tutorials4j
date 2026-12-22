@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import tutorials4j.toolkit.core.model.UploadParams;
 import tutorials4j.toolkit.oss.component.OssComponent;
-import tutorials4j.toolkit.oss.model.UploadParams;
 
 /**
  * TODO

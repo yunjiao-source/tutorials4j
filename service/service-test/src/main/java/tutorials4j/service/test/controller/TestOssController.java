@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import tutorials4j.feature.oss.api.OssApiClient;
-import tutorials4j.feature.oss.model.UploadParams;
+import tutorials4j.toolkit.core.model.UploadParams;
 import tutorials4j.toolkit.core.web.SimpleMultipartFile;
 
 /**

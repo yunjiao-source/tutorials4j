@@ -11,7 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.service.annotation.GetExchange;
 import org.springframework.web.service.annotation.HttpExchange;
 import org.springframework.web.service.annotation.PostExchange;
-import tutorials4j.feature.oss.model.UploadParams;
+import tutorials4j.toolkit.core.model.UploadParams;
 
 /**
  * TODO

@@ -4,8 +4,53 @@ management:
       probability: 1.0   # 开发环境全采样；生产环境建议 0.1 左右
     propagation:
       type: w3c           # 推荐 W3C traceparent 格式，兼容性更好
+
+  # 将管理端点放在独立端口，便于网络隔离
+#  server:
+#    port: 8081
+
   endpoints:
+    enabled-by-default: false # 全局默认关闭所有端点，白名单模式，强烈推荐
     web:
+      base-path: /actuator
       exposure:
-        include: "*"
+        include: health,info,prometheus,metrics
+
+  endpoint:
+    health:
+      enabled: true
+      # never：外网访问只返回 {"status":"UP"}，不泄露数据库、磁盘详情；生产首选
+      # when‑authorized：认证后才展示完整详情
+      show-details: never
+    info:
+      enabled: true
+      # 高危端点显式关闭（即使不在include，也显式关闭更保险）
+    env:
+      enabled: false
+    heapdump:
+      enabled: false
+    shutdown:
+      enabled: false
+    loggers:
+      enabled: false
+    beans:
+      enabled: false
+
+  info:
+    # Boot 3.5 起 env 型 info 贡献者默认关闭，显式开启后 info.* 配置才会出现在 /actuator/info
+    env:
+      enabled: true
+
+  metrics:
+    # 为所有指标增加 application 标签，多应用环境下便于筛选
+    tags:
+      application: ${spring.application.name}
+
+    distribution:
+      # 为 HTTP 请求生成可用于分位数估算的直方图桶
+      percentiles-histogram:
+        http.server.requests: true
+      # 按 SLO 档位观察请求耗时
+      slo:
+        http.server.requests: 100ms,300ms,1s
 

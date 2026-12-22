@@ -1,4 +1,4 @@
-package tutorials4j.toolkit.oss.model;
+package tutorials4j.toolkit.core.model;
 
 import lombok.Data;
 

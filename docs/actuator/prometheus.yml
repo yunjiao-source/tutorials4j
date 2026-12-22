@@ -8,11 +8,29 @@ scrape_configs:
           service: 'service-gateway'
           env: 'prod'
 
-  - job_name: 'service-demo'
+  - job_name: 'service-uaa'
     metrics_path: '/actuator/prometheus'
     static_configs:
       - targets:
-          - 'localhost:9899'
+          - 'localhost:9802'
         labels:
-          service: 'service-demo'
+          service: 'service-uaa'
+          env: 'prod'
+
+  - job_name: 'service-system'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets:
+          - 'localhost:9803'
+        labels:
+          service: 'service-system'
+          env: 'prod'
+
+  - job_name: 'service-oss'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets:
+          - 'localhost:9807'
+        labels:
+          service: 'service-oss'
           env: 'prod'

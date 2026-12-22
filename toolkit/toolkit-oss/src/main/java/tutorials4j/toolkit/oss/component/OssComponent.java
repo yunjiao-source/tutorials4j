@@ -9,9 +9,9 @@ import org.dromara.x.file.storage.core.FileStorageService;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 import org.springframework.web.multipart.MultipartFile;
+import tutorials4j.toolkit.core.model.UploadParams;
 import tutorials4j.toolkit.oss.OssErrorCode;
 import tutorials4j.toolkit.oss.autoconfigure.OssProperties;
-import tutorials4j.toolkit.oss.model.UploadParams;
 
 /**
  * TODO
