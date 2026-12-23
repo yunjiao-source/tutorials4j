@@ -1,11 +1,16 @@
 package tutorials4j.toolkit.oss.component;
 
+import java.nio.charset.StandardCharsets;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.dromara.x.file.storage.core.FileInfo;
 import org.dromara.x.file.storage.core.FileStorageService;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 import org.springframework.web.multipart.MultipartFile;
@@ -74,6 +79,39 @@ public class OssComponent {
 
     assertFile(fileInfo);
     return fileInfo;
+  }
+
+  public ResponseEntity<?> download(FileInfo fileInfo, boolean preview) {
+    Assert.notNull(fileInfo, "fileInfo must not be null");
+
+    byte[] data =
+        fileStorageService
+            .download(fileInfo)
+            .setProgressListener(log.isDebugEnabled(), SimpleProgressListener.downloadListener())
+            .bytes();
+
+    // 4. 设置响应头
+    HttpHeaders headers = new HttpHeaders();
+    MediaType mediaType = MediaType.parseMediaType(fileInfo.getContentType());
+    MediaType utf8MediaType = new MediaType(mediaType, StandardCharsets.UTF_8);
+    headers.setContentType(utf8MediaType);
+
+    String filename = fileInfo.getOriginalFilename();
+    ContentDisposition disposition;
+    if (preview) {
+      // 预览模式：inline，浏览器尝试直接渲染
+      disposition =
+          ContentDisposition.builder("inline").filename(filename, StandardCharsets.UTF_8).build();
+    } else {
+      // 下载模式：attachment，强制下载
+      disposition =
+          ContentDisposition.builder("attachment")
+              .filename(filename, StandardCharsets.UTF_8)
+              .build();
+    }
+    headers.setContentDisposition(disposition);
+
+    return ResponseEntity.ok().headers(headers).body(data);
   }
 
   private void assertFile(FileInfo fileInfo) {
