@@ -30,7 +30,6 @@ hs_err_pid*
 .idea/
 .project
 .settings
-.vscode
 target
 build
 .DS_Store

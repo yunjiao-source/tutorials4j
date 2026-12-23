@@ -1,0 +1,60 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "GatewayServiceApplication",
+            "request": "launch",
+            "mainClass": "tutorials4j.service.gateway.GatewayServiceApplication",
+            "projectName": "yunjiao-source.tutorials4j.service-service-gateway"
+        },
+        {
+            "type": "java",
+            "name": "OssServiceApplication",
+            "request": "launch",
+            "mainClass": "tutorials4j.service.oss.OssServiceApplication",
+            "projectName": "yunjiao-source.tutorials4j.service-service-oss"
+        },
+        {
+            "type": "java",
+            "name": "SystemServiceApplication",
+            "request": "launch",
+            "mainClass": "tutorials4j.service.system.SystemServiceApplication",
+            "projectName": "yunjiao-source.tutorials4j.service-service-system"
+        },
+        {
+            "type": "java",
+            "name": "TestServiceApplication",
+            "request": "launch",
+            "mainClass": "tutorials4j.service.test.TestServiceApplication",
+            "projectName": "yunjiao-source.tutorials4j.service-service-test"
+        },
+        {
+            "type": "java",
+            "name": "UaaServiceApplication",
+            "request": "launch",
+            "mainClass": "tutorials4j.service.uaa.UaaServiceApplication",
+            "projectName": "yunjiao-source.tutorials4j.service-service-uaa"
+        },
+        {
+            "type": "java",
+            "name": "AiServiceApplication",
+            "request": "launch",
+            "mainClass": "tutorials4j.service.ai.AiServiceApplication",
+            "projectName": "yunjiao-source.tutorials4j.service-service-ai"
+        },
+        {
+            "type": "java",
+            "name": "AiMcpServiceApplication",
+            "request": "launch",
+            "mainClass": "tutorials4j.service.ai.mcp.UaaServiceApplication",
+            "projectName": "yunjiao-source.tutorials4j.service-service-ai-mcp"
+        },
+        {
+            "type": "java",
+            "name": "AiRagServiceApplication",
+            "request": "launch",
+            "mainClass": "tutorials4j.service.ai.rag.AiRagServiceApplication",
+            "projectName": "yunjiao-source.tutorials4j.service-service-ai-rag"
+        }
+    ]
+}

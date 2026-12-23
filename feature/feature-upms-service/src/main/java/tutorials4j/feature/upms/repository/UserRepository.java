@@ -7,7 +7,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Repository;
 import tutorials4j.feature.upms.entity.UserEntity;
 import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
 
@@ -16,7 +15,6 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
  *
  * @author YunJiao Yang
  */
-@Repository
 public interface UserRepository extends BaseRepository<UserEntity, String> {
 
   @Override
