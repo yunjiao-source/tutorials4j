@@ -22,8 +22,6 @@ import org.springframework.util.FileCopyUtils;
 @Slf4j
 public class ResourceUtils {
 
-  private static volatile ResourceUtils INSTANCE;
-
   private final PathMatchingResourcePatternResolver pathMatchingResourcePatternResolver;
 
   private ResourceUtils() {

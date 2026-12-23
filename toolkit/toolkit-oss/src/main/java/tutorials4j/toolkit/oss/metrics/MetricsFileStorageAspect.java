@@ -55,7 +55,7 @@ public class MetricsFileStorageAspect implements FileStorageAspect {
   public FileInfo uploadAround(
       UploadAspectChain chain,
       FileInfo fileInfo,
-      UploadPretreatment pre,
+      @SuppressWarnings("deprecation") UploadPretreatment pre,
       FileStorage fileStorage,
       FileRecorder fileRecorder) {
     String operation = "upload";

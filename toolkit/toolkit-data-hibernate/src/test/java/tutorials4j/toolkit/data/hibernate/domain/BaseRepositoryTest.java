@@ -36,6 +36,7 @@ class BaseRepositoryTest {
 
   @Test
   @DisplayName("泛型参数为 <E extends Entity, ID extends Serializable>")
+  @SuppressWarnings("rawtypes")
   void shouldDeclareExpectedTypeParameters() {
     TypeVariable<Class<BaseRepository>>[] parameters = BaseRepository.class.getTypeParameters();
 

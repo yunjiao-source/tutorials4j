@@ -40,6 +40,7 @@ class IdentifierMybatisPlusPropertiesCustomizerTest {
 
   @Test
   @DisplayName("customize 覆盖已有的 ID 生成器")
+  @SuppressWarnings("deprecation")
   void shouldOverrideExistingIdentifierGenerator() {
     MybatisPlusProperties properties = new MybatisPlusProperties();
     properties.getGlobalConfig().setIdentifierGenerator(new DefaultIdentifierGenerator());

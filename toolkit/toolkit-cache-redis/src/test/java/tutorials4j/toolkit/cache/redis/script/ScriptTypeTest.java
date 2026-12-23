@@ -17,7 +17,6 @@ import org.springframework.data.redis.core.script.RedisScript;
  */
 class ScriptTypeTest {
 
-  @SuppressWarnings("unchecked")
   private static DefaultRedisScript<Long> loadScript(ScriptType scriptType) {
     RedisScript<Long> script = scriptType.getScriptWithLong();
     assertThat(script).isInstanceOf(DefaultRedisScript.class);

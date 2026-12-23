@@ -84,6 +84,7 @@ class JacksonUtilsTest {
 
   @Test
   @DisplayName("convertValue 支持任意对象到目标类型")
+  @SuppressWarnings("unchecked")
   void shouldConvertValue() {
     User user = jacksonUtils.convertValue(Map.of("name", "bob", "age", 30), User.class);
 
