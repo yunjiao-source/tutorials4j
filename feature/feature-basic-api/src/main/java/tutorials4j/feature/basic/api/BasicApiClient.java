@@ -10,17 +10,31 @@ import tutorials4j.feature.basic.model.DictDataVO;
 import tutorials4j.toolkit.core.model.YesNoEnum;
 
 /**
- * TODO
+ * 基础功能 HTTP 服务客户端，用于查询字典数据。
  *
  * @author Yun Jiao
  */
 @HttpExchange
 public interface BasicApiClient {
+  /**
+   * 按字典类型标识查询字典数据。
+   *
+   * @param id 字典类型标识
+   * @param allEnabled 启用状态过滤集合，可为空
+   * @return 字典数据列表
+   */
   @GetExchange("basic/dict-type/by-id/{id}/dict-data")
   List<DictDataVO> getDictDataById(
       @PathVariable("id") String id,
       @RequestParam(name = "allEnabled", required = false) Set<YesNoEnum> allEnabled);
 
+  /**
+   * 按字典类型编码查询字典数据。
+   *
+   * @param code 字典类型编码
+   * @param allEnabled 启用状态过滤集合，可为空
+   * @return 字典数据列表
+   */
   @GetExchange("basic/dict-type/by-code/{code}/dict-data")
   List<DictDataVO> getDictDataByCode(
       @PathVariable("code") String code,

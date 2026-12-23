@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Bean;
 import tutorials4j.toolkit.oss.component.LoggingFileStorageAspect;
 
 /**
- * TODO
+ * OSS 工具包自动配置，启用文件存储能力并注册文件存储日志切面。
  *
  * @author Yun Jiao
  */
@@ -18,11 +18,17 @@ import tutorials4j.toolkit.oss.component.LoggingFileStorageAspect;
 @AutoConfiguration
 @EnableConfigurationProperties({OssProperties.class})
 public class OssToolkitAutoConfiguration {
+  /** 输出 OSS 自动配置加载日志。 */
   @PostConstruct
   public void postConstruct() {
     log.trace("[TOOLKIT-OSS] OSS Toolkit Auto Configuration");
   }
 
+  /**
+   * 注册文件存储日志切面。
+   *
+   * @return 文件存储日志切面
+   */
   @Bean
   LoggingFileStorageAspect loggingFileStorageAspect() {
     log.trace("[TOOLKIT-OSS] Logging File Storage Aspect");

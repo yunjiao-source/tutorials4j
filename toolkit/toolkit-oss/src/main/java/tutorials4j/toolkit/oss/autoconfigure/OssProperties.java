@@ -7,7 +7,7 @@ import tutorials4j.toolkit.core.constant.PropertyConsts;
 import tutorials4j.toolkit.core.metrics.MetricsOptions;
 
 /**
- * TODO
+ * OSS 工具包配置属性，绑定 {@code tutorials4j.toolkit.oss} 前缀下的配置项。
  *
  * @author Yun Jiao
  */

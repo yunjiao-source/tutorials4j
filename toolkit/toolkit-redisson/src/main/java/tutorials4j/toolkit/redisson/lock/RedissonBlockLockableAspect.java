@@ -12,7 +12,7 @@ import tutorials4j.toolkit.core.constant.DefaultConsts;
 import tutorials4j.toolkit.core.context.SpelMethodBasedExpressionEvaluator;
 
 /**
- * TODO
+ * {@link RedissonBlockLockable} 注解切面，解析 SpEL 锁 key 并根据过期时间选择固定租约或自动续期锁。
  *
  * @author YunJiao Yang
  */
@@ -23,6 +23,14 @@ public class RedissonBlockLockableAspect {
   private final SpelMethodBasedExpressionEvaluator spelMethodBasedExpressionEvaluator;
   private final RedissonBlockLockService redissonBlockLockService;
 
+  /**
+   * 计算锁 key 并在阻塞式分布式锁内执行目标方法。
+   *
+   * @param joinPoint 切点
+   * @param redissonBlockLockable 锁注解
+   * @return 目标方法返回值
+   * @throws Throwable 目标方法抛出的异常
+   */
   @Around("@annotation(redissonBlockLockable)")
   public Object around(ProceedingJoinPoint joinPoint, RedissonBlockLockable redissonBlockLockable)
       throws Throwable {

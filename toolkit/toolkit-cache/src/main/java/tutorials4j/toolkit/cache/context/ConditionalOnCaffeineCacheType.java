@@ -7,7 +7,7 @@ import java.lang.annotation.Target;
 import org.springframework.context.annotation.Conditional;
 
 /**
- * TODO
+ * 条件注解：仅当配置的缓存类型为 Caffeine 时生效。
  *
  * @author YunJiao Yang
  */

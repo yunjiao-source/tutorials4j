@@ -31,6 +31,7 @@ class JacksonUtilsTest {
     jacksonUtils.setObjectMapper(new ObjectMapper());
   }
 
+  /** JSON 读写与类型转换测试用的用户数据对象 */
   static class User {
     private String name;
     private Integer age;

@@ -204,6 +204,7 @@ class SpelMethodBasedExpressionEvaluatorTest {
     assertThat(holder.methodName()).isSameAs(method);
   }
 
+  /** 用于测试方法参数解析的示例服务。 */
   static class SampleService {
     public String greet(String name, int times) {
       return name.repeat(times);

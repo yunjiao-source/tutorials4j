@@ -23,7 +23,7 @@ import tutorials4j.toolkit.core.web.HandleException;
 import tutorials4j.toolkit.satoken.exception.BlockUrlException;
 
 /**
- * TODO
+ * Sa-Token 过滤器异常处理策略，将 Sa-Token 异常转换为 {@link ProblemDetail}， 并作为响应体输出。
  *
  * @author YunJiao Yang
  */
@@ -33,11 +33,23 @@ import tutorials4j.toolkit.satoken.exception.BlockUrlException;
 public class CommonFilterErrorStrategy implements SaFilterErrorStrategy, HandleException {
   private final Tracer tracer;
 
+  /**
+   * 处理控制器抛出的 Sa-Token 异常。
+   *
+   * @param e Sa-Token 异常
+   * @return 问题详情
+   */
   @ExceptionHandler(SaTokenException.class)
   public ProblemDetail handlerSaTokenException(SaTokenException e) {
     return handleThrowable(e);
   }
 
+  /**
+   * 将过滤器捕获的异常转换为问题详情，写入响应状态码并返回 JSON 字符串。
+   *
+   * @param t 过滤器捕获的异常
+   * @return 问题详情对应的 JSON 字符串
+   */
   @Override
   public Object run(Throwable t) {
     ProblemDetail problemDetail = handleThrowable(t);
@@ -47,6 +59,12 @@ public class CommonFilterErrorStrategy implements SaFilterErrorStrategy, HandleE
     return SaManager.getSaJsonTemplate().objectToJson(problemDetail);
   }
 
+  /**
+   * 将异常转换为问题详情，并根据 Sa-Token 异常类型确定状态码与提示信息。
+   *
+   * @param t 待处理的异常
+   * @return 问题详情
+   */
   protected ProblemDetail handleThrowable(Throwable t) {
     String deltail = "";
     // 获取响应对象，用于设置状态码和响应头
@@ -78,6 +96,14 @@ public class CommonFilterErrorStrategy implements SaFilterErrorStrategy, HandleE
     return handleException(t, HttpStatus.INTERNAL_SERVER_ERROR);
   }
 
+  /**
+   * 基于 Sa-Token 异常创建问题详情，写入异常码并在需要时覆盖提示信息。
+   *
+   * @param saTokenException Sa-Token 异常
+   * @param httpStatus HTTP 状态码
+   * @param deltail 自定义提示信息，为空时保留默认详情
+   * @return 问题详情
+   */
   protected ProblemDetail createProblemDetail(
       SaTokenException saTokenException, HttpStatus httpStatus, String deltail) {
     ProblemDetail problemDetail =
@@ -93,6 +119,11 @@ public class CommonFilterErrorStrategy implements SaFilterErrorStrategy, HandleE
     return problemDetail;
   }
 
+  /**
+   * 返回链路追踪器。
+   *
+   * @return 链路追踪器
+   */
   @Override
   public Tracer getTrace() {
     return tracer;

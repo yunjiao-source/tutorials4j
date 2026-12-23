@@ -13,21 +13,28 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * TODO
+ * Springdoc 工具包自动装配，提供默认的 OpenAPI 文档描述与外部文档信息。
  *
  * @author YunJiao Yang
  */
 @Slf4j
 @AutoConfiguration
 public class SpringdocToolkitAutoConfiguration implements WebMvcConfigurer {
+  /** 当前应用名称，用于拼接接口文档描述。 */
   @Value("${spring.application.name:}")
   private String name;
 
+  /** 输出 Springdoc 工具包自动装配的跟踪日志。 */
   @PostConstruct
   public void postConstruct() {
     log.trace("[TOOLKIT-SPRINGDOC] Springdoc Toolkit Auto Configuration");
   }
 
+  /**
+   * 创建默认的 OpenAPI 文档定义，用户自定义 OpenAPI Bean 时不注册。
+   *
+   * @return OpenAPI 文档定义
+   */
   @Bean
   @ConditionalOnMissingBean
   OpenAPI toolkitOpenAPI() {

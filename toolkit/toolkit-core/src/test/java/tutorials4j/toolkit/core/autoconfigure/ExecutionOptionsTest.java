@@ -7,7 +7,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
- * TODO
+ * {@link ScheduledExecutionOptions} 单元测试：默认值合并、字段覆盖与入参不可变。
  *
  * @author YunJiao Yang
  */

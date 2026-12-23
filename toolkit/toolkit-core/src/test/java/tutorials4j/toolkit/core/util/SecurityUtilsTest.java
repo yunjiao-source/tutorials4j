@@ -88,6 +88,7 @@ class SecurityUtilsTest {
     assertThat(SecurityUtils.getAccountOptional()).contains(SecurityUtils.getAccount());
   }
 
+  /** 测试用账号主体，以名称作为字符串表示。 */
   record Account(String name) {
     @Override
     public String toString() {

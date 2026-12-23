@@ -20,7 +20,7 @@ import tutorials4j.feature.oss.util.FileStorageSpringEntityConvert;
 import tutorials4j.toolkit.oss.component.SimpleProgressListener;
 
 /**
- * TODO
+ * 对象存储文件下载控制器，支持按文件 ID 下载或预览文件。
  *
  * @author Yun Jiao
  */
@@ -32,6 +32,13 @@ public class OssDownloadController {
   private final FileDetailService fileDetailService;
   private final FileStorageService fileStorageService;
 
+  /**
+   * 下载或预览指定文件。
+   *
+   * @param id 文件 ID
+   * @param preview 为 {@code true} 时以内联方式预览，为 {@code false} 时作为附件下载
+   * @return 包含文件内容及下载响应头的响应
+   */
   @GetMapping("/{id}")
   public ResponseEntity<?> downloadFile(
       @PathVariable("id") String id, @RequestParam(defaultValue = "false") boolean preview) {

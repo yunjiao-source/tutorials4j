@@ -15,19 +15,25 @@ import tutorials4j.toolkit.core.exception.CommonErrorCode;
 import tutorials4j.toolkit.core.function.ThrowingCallable;
 
 /**
- * TODO
+ * Redis 分布式锁服务，提供固定租约与自动续期两种加锁执行方式。
  *
  * @author YunJiao Yang
  */
 @Slf4j
 @RequiredArgsConstructor
 public class RedisLockService {
+  /** 全局共享的锁服务单例。 */
   public static final RedisLockService instance = new RedisLockService();
 
   @Setter private RedisScriptExecutor redisScriptExecutor;
   private volatile FixedLease fixedLease;
   private volatile AutoRenewal autoRenewal;
 
+  /**
+   * 获取固定租约锁执行器，首次访问时懒加载。
+   *
+   * @return 固定租约锁执行器
+   */
   public FixedLease fixedLease() {
     if (fixedLease == null) {
       synchronized (this) {
@@ -39,6 +45,11 @@ public class RedisLockService {
     return fixedLease;
   }
 
+  /**
+   * 获取自动续期锁执行器，首次访问时懒加载。
+   *
+   * @return 自动续期锁执行器
+   */
   public AutoRenewal autoRenewal() {
     if (autoRenewal == null) {
       synchronized (this) {
@@ -50,6 +61,7 @@ public class RedisLockService {
     return autoRenewal;
   }
 
+  /** 固定租约锁执行器，获取锁后按指定过期时间持有，不自动续期。 */
   @RequiredArgsConstructor
   public class FixedLease {
     private final RedisScriptExecutor redisScriptExecutor;
@@ -67,6 +79,14 @@ public class RedisLockService {
       return null;
     }
 
+    /**
+     * 在固定租约锁保护下执行任务，任务结束后释放锁。
+     *
+     * @param lockKey 锁键
+     * @param expireTime 锁过期时间
+     * @param task 待执行任务
+     * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 获取锁失败时
+     */
     public void doInLock(String lockKey, Duration expireTime, Runnable task) {
       String lockId = null;
       try {
@@ -84,6 +104,17 @@ public class RedisLockService {
       }
     }
 
+    /**
+     * 在固定租约锁保护下执行带返回值的任务，任务结束后释放锁。
+     *
+     * @param <T> 返回值类型
+     * @param lockKey 锁键
+     * @param expireTime 锁过期时间
+     * @param task 待执行任务
+     * @return 任务返回值
+     * @throws Throwable 任务执行异常
+     * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 获取锁失败时
+     */
     public <T> T doInLock(String lockKey, Duration expireTime, ThrowingCallable<T> task)
         throws Throwable {
       String lockId = null;
@@ -103,6 +134,7 @@ public class RedisLockService {
     }
   }
 
+  /** 自动续期锁执行器，持锁期间后台定时续期，任务结束后释放锁。 */
   @RequiredArgsConstructor
   public class AutoRenewal {
 
@@ -155,6 +187,13 @@ public class RedisLockService {
       if (task != null) task.cancel(true);
     }
 
+    /**
+     * 在自动续期锁保护下执行任务，任务结束后取消续期并释放锁。
+     *
+     * @param lockKey 锁键
+     * @param task 待执行任务
+     * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 获取锁失败时
+     */
     public void doInLock(String lockKey, Runnable task) {
       String lockId = null;
       try {
@@ -170,6 +209,16 @@ public class RedisLockService {
       }
     }
 
+    /**
+     * 在自动续期锁保护下执行带返回值的任务，任务结束后取消续期并释放锁。
+     *
+     * @param <T> 返回值类型
+     * @param lockKey 锁键
+     * @param task 待执行任务
+     * @return 任务返回值
+     * @throws Throwable 任务执行异常
+     * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 获取锁失败时
+     */
     public <T> T doInLock(String lockKey, ThrowingCallable<T> task) throws Throwable {
       String lockId = null;
       try {

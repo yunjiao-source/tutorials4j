@@ -56,7 +56,9 @@ class BaseRepositoryTest {
     assertThat(type.getActualTypeArguments()).containsExactly(ConcreteEntity.class, Long.class);
   }
 
+  /** 使用具体实体与主键类型的测试仓储接口。 */
   interface TestRepository extends BaseRepository<ConcreteEntity, Long> {}
 
+  /** 用于测试仓储泛型绑定的实体类型。 */
   static class ConcreteEntity extends BaseEntity<Long> {}
 }

@@ -10,20 +10,45 @@ import tutorials4j.toolkit.core.constant.DefaultConsts;
 import tutorials4j.toolkit.satoken.autoconfigure.SaTokenSecurityToolkitProperties.PermissionOptions;
 
 /**
- * TODO
+ * Sa-Token 权限数据接口基类，按角色缓存权限列表、按登录 ID 缓存角色列表， 实际权限与角色数据由子类实现提供。
  *
  * @author YunJiao Yang
  */
 @RequiredArgsConstructor
 public abstract class ToolkitStpInterface implements StpInterface {
+  /** 权限缓存配置 */
   protected final PermissionOptions permissionOptions;
 
+  /**
+   * 获取系统全部权限码。
+   *
+   * @return 全部权限码列表
+   */
   protected abstract List<String> getAllPermissions();
 
+  /**
+   * 获取指定角色拥有的权限码。
+   *
+   * @param role 角色标识
+   * @return 该角色的权限码列表
+   */
   protected abstract List<String> getPermissionsByRole(String role);
 
+  /**
+   * 获取指定用户名拥有的角色。
+   *
+   * @param username 用户名
+   * @return 该用户的角色列表
+   */
   protected abstract List<String> getRoleByUsername(String username);
 
+  /**
+   * 获取登录账号的权限码列表，先查角色权限缓存，未命中时按角色加载并写入缓存。
+   *
+   * @param loginId 登录 ID
+   * @param loginType 登录类型
+   * @return 权限码列表
+   */
   @Override
   @SuppressWarnings("unchecked")
   public List<String> getPermissionList(Object loginId, String loginType) {
@@ -57,6 +82,13 @@ public abstract class ToolkitStpInterface implements StpInterface {
     return new ArrayList<>(set);
   }
 
+  /**
+   * 获取登录账号的角色列表，先查缓存，未命中时加载并写入缓存。
+   *
+   * @param loginId 登录 ID
+   * @param loginType 登录类型
+   * @return 角色列表
+   */
   @Override
   @SuppressWarnings("unchecked")
   public List<String> getRoleList(Object loginId, String loginType) {

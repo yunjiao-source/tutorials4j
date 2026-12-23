@@ -15,7 +15,7 @@ import org.springframework.util.StringUtils;
 import tutorials4j.toolkit.core.metrics.MetricsOptions;
 
 /**
- * TODO
+ * 文件存储指标收集器，向 Micrometer 记录文件操作的次数、大小、耗时与活跃任务数等指标。
  *
  * @author Yun Jiao
  */
@@ -123,7 +123,12 @@ public class FileStorageMetricsCollector {
     sample.stop(timer);
   }
 
-  /** 活跃任务数 +1（Gauge） */
+  /**
+   * 活跃任务数加一。
+   *
+   * @param operation 操作名称
+   * @param platform 存储平台标识
+   */
   public void activeTaskIncrement(String operation, String platform) {
     String key = operation + "." + platform;
     AtomicLong gauge =
@@ -137,7 +142,12 @@ public class FileStorageMetricsCollector {
     gauge.incrementAndGet();
   }
 
-  /** 活跃任务数 -1 */
+  /**
+   * 活跃任务数减一。
+   *
+   * @param operation 操作名称
+   * @param platform 存储平台标识
+   */
   public void activeTaskDecrement(String operation, String platform) {
     String key = operation + "." + platform;
     AtomicLong gauge = activeGauges.get(key);
@@ -146,7 +156,12 @@ public class FileStorageMetricsCollector {
     }
   }
 
-  /** 记录列举文件返回的数量 */
+  /**
+   * 记录列举文件返回的数量。
+   *
+   * @param platform 存储平台标识
+   * @param count 列举到的文件数量
+   */
   public void recordListFilesCount(String platform, int count) {
     if (count <= 0) return;
     Counter counter =
@@ -157,7 +172,12 @@ public class FileStorageMetricsCollector {
     counter.increment(count);
   }
 
-  /** 记录列举分片返回的分片数量 */
+  /**
+   * 记录列举分片返回的分片数量。
+   *
+   * @param platform 存储平台标识
+   * @param count 列举到的分片数量
+   */
   public void recordListPartsCount(String platform, int count) {
     if (count <= 0) return;
     Counter counter =

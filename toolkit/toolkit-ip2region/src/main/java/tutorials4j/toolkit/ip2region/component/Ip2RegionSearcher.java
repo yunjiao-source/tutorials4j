@@ -16,7 +16,7 @@ import tutorials4j.toolkit.ip2region.autoconfigure.Ip2RegionToolkitProperties;
 import tutorials4j.toolkit.ip2region.autoconfigure.Ip2RegionToolkitProperties.Ip2RegionOptions;
 
 /**
- * TODO
+ * ip2region 查询组件，按需初始化 IPv4/IPv6 离线数据并对外提供 IP 归属地查询与资源释放能力。
  *
  * @author YunJiao Yang
  */
@@ -28,6 +28,12 @@ public class Ip2RegionSearcher implements InitializingBean, DisposableBean {
   private volatile Ip2Region ip2Region;
   private final AtomicBoolean closed = new AtomicBoolean(false);
 
+  /**
+   * 查询指定 IP 的归属地信息。
+   *
+   * @param ip 待查询的 IP 地址
+   * @return 归属地信息；IP 为空或查询失败时返回 {@code null}
+   */
   public String search(String ip) {
     if (ip == null || ip.trim().isEmpty()) {
       return null;
@@ -41,6 +47,7 @@ public class Ip2RegionSearcher implements InitializingBean, DisposableBean {
     return null;
   }
 
+  /** 关闭 ip2region 实例，等待在途查询完成；重复调用只会执行一次关闭动作。 */
   @Override
   public void destroy() {
     if (!closed.compareAndSet(false, true)) {
@@ -136,14 +143,25 @@ public class Ip2RegionSearcher implements InitializingBean, DisposableBean {
     }
   }
 
+  /** 预先初始化 ip2region 实例，避免首次查询时承担加载开销。 */
   public void warmUp() {
     getIp2Region();
   }
 
+  /**
+   * 判断 ip2region 实例是否已初始化。
+   *
+   * @return 已初始化返回 {@code true}，否则返回 {@code false}
+   */
   public boolean isInitialized() {
     return ip2Region != null;
   }
 
+  /**
+   * 根据配置决定是否在属性注入后预热 ip2region 实例。
+   *
+   * @throws Exception 预热初始化失败时抛出异常
+   */
   @Override
   public void afterPropertiesSet() throws Exception {
     if (properties.isWarmUp()) {

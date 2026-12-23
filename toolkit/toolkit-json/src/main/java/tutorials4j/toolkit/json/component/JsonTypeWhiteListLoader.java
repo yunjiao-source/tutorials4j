@@ -14,7 +14,7 @@ import org.springframework.core.io.support.ResourcePatternResolver;
 import tutorials4j.toolkit.core.constant.DefaultConsts;
 
 /**
- * TODO
+ * JSON 类型白名单加载器，从 classpath 下的白名单配置文件读取允许的类名，并在单例初始化后加载。
  *
  * @author YunJiao Yang
  */
@@ -26,6 +26,12 @@ public class JsonTypeWhiteListLoader implements SmartInitializingSingleton {
 
   private final Set<String> classNames = new HashSet<>();
 
+  /**
+   * 判断指定类名是否在白名单中，支持按前缀匹配白名单条目。
+   *
+   * @param className 全限定类名
+   * @return 在白名单中返回 {@code true}
+   */
   public boolean contains(String className) {
     boolean exist = classNames.contains(className);
     if (exist) {
@@ -42,6 +48,12 @@ public class JsonTypeWhiteListLoader implements SmartInitializingSingleton {
     return false;
   }
 
+  /**
+   * 加载 classpath 下全部白名单配置并合并返回。
+   *
+   * @return 加载到的类名集合
+   * @throws IOException 读取白名单资源失败时
+   */
   public Set<String> load() throws IOException {
     ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
     Resource[] resources = resolver.getResources(LOCATION_PATTERN);
@@ -68,6 +80,11 @@ public class JsonTypeWhiteListLoader implements SmartInitializingSingleton {
     }
   }
 
+  /**
+   * 单例初始化完成后加载白名单并写入内部集合。
+   *
+   * @throws RuntimeException 读取白名单资源失败时
+   */
   @Override
   public void afterSingletonsInstantiated() {
     try {

@@ -30,7 +30,7 @@ import tutorials4j.toolkit.data.exception.DataErrorCode;
 import tutorials4j.toolkit.data.hibernate.domain.BaseEntity;
 
 /**
- * TODO
+ * 用户实体，对应表 upms_user，保存账号、个人资料、时区与语言设置、账户状态及所属组织与角色。
  *
  * @author YunJiao Yang
  */
@@ -98,13 +98,16 @@ public class UserEntity extends BaseEntity<String> {
   @Enumerated(EnumType.STRING)
   private UserStatus status;
 
+  /** 数据保留标记 */
   @Column
   @Enumerated(EnumType.STRING)
   private YesNoEnum reserved;
 
+  /** 所属组织标识 */
   @Column(name = "organize_id", insertable = false, updatable = false)
   private String organizeId;
 
+  /** 所属组织 */
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(
       name = "organize_id",
@@ -112,6 +115,7 @@ public class UserEntity extends BaseEntity<String> {
       foreignKey = @ForeignKey(name = "upms_user_fk1"))
   private OrganizeEntity organize;
 
+  /** 关联角色集合 */
   @ManyToMany
   @JoinTable(
       name = "upms_user_role",
@@ -132,6 +136,7 @@ public class UserEntity extends BaseEntity<String> {
       })
   private Set<RoleEntity> roles = new HashSet<>();
 
+  /** 持久化前回调，为未设置的保留标记填充默认值。 */
   @Override
   protected void prePersist() {
     super.prePersist();
@@ -141,6 +146,11 @@ public class UserEntity extends BaseEntity<String> {
     }
   }
 
+  /**
+   * 删除前回调，禁止删除已标记为保留的数据。
+   *
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 数据被标记为保留时抛出
+   */
   @Override
   protected void preRemove() {
     super.preRemove();

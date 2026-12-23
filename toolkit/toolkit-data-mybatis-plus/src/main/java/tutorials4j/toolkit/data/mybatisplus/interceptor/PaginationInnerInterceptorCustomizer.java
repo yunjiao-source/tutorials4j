@@ -38,6 +38,11 @@ public class PaginationInnerInterceptorCustomizer implements MybatisPlusIntercep
     return 100;
   }
 
+  /**
+   * 返回该自定义器负责的内部拦截器类型。
+   *
+   * @return {@link PaginationInnerInterceptor} 类型
+   */
   @Override
   public Class<? extends InnerInterceptor> getInterceptorClass() {
     return PaginationInnerInterceptor.class;

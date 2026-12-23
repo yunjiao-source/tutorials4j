@@ -11,7 +11,7 @@ import tutorials4j.toolkit.core.model.UserModel;
 import tutorials4j.toolkit.core.model.UserStatus;
 
 /**
- * TODO
+ * 认证组件，校验用户账户状态、账号与凭证有效期、登录失败次数以及密码，供登录流程调用。
  *
  * @author Yun Jiao
  */
@@ -21,6 +21,13 @@ public class AuthComponent {
   private final PasswordEncoder passwordEncoder;
   private final LoginCounterComponent loginCounterComponent;
 
+  /**
+   * 校验用户认证信息，依次检查账户状态、账号有效期、凭证有效期、登录失败次数和密码，密码不匹配时累计失败次数。
+   *
+   * @param userModel 用户模型
+   * @param password 待校验的明文密码
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 账户非活动、账号或凭证已过期、登录失败次数过多或密码错误时抛出
+   */
   public void authenticate(UserModel userModel, String password) {
     Assert.hasText("userModel", "userModel must not be null or empty");
     Assert.hasText("password", "password must not be null or empty");

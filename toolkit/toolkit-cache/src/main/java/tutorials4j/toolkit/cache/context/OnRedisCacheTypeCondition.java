@@ -9,13 +9,20 @@ import tutorials4j.toolkit.cache.CacheType;
 import tutorials4j.toolkit.core.constant.PropertyConsts;
 
 /**
- * TODO
+ * Redis 缓存类型条件，判断配置的缓存类型是否为 Redis。
  *
  * @author YunJiao Yang
  */
 public class OnRedisCacheTypeCondition implements Condition {
   private final CacheType expected = CacheType.redis;
 
+  /**
+   * 判断当前配置的缓存类型是否为 Redis，未配置时默认为 Redis。
+   *
+   * @param context 条件上下文
+   * @param metadata 注解元数据
+   * @return 缓存类型为 Redis 时返回 {@code true}
+   */
   @Override
   public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {
     Environment env = context.getEnvironment();

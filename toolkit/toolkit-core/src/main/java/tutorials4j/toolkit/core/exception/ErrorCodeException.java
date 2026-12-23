@@ -97,6 +97,11 @@ public class ErrorCodeException extends BaseRuntimeException {
     return this;
   }
 
+  /**
+   * 将当前异常转换为错误详情。
+   *
+   * @return 包含错误码、异常类名、参数与时间戳的错误详情
+   */
   public ErrorDetail getErrorDetail() {
     return new ErrorDetail()
         .setTimestamp(Instant.now())
@@ -106,6 +111,11 @@ public class ErrorCodeException extends BaseRuntimeException {
         .setCode(getErrorCode().getCode());
   }
 
+  /**
+   * 获取异常消息，存在详情信息时追加在错误码消息之后。
+   *
+   * @return 异常消息
+   */
   @Override
   public String getMessage() {
     String message = super.getMessage();

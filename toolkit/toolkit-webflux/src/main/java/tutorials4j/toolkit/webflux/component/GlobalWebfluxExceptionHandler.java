@@ -17,7 +17,7 @@ import org.springframework.web.server.ServerWebExchange;
 import tutorials4j.toolkit.core.web.HandleException;
 
 /**
- * TODO
+ * Spring WebFlux 全局异常处理器，将静态资源未找到与请求绑定异常转换为 {@link ProblemDetail} 响应。
  *
  * @author YunJiao Yang
  */
@@ -28,12 +28,26 @@ import tutorials4j.toolkit.core.web.HandleException;
 public class GlobalWebfluxExceptionHandler implements HandleException {
   private final Tracer tracer;
 
+  /**
+   * 处理静态资源未找到异常，返回 404 响应。
+   *
+   * @param e 静态资源未找到异常
+   * @param exchange 当前 Web 交换上下文
+   * @return 问题详情
+   */
   @ExceptionHandler(NoResourceFoundException.class)
   public ProblemDetail handleNoResourceFoundException(
       NoResourceFoundException e, ServerWebExchange exchange) {
     return handleException(e, HttpStatus.NOT_FOUND);
   }
 
+  /**
+   * 处理请求参数绑定异常，返回 422 响应，并将字段错误写入错误明细。
+   *
+   * @param e 请求参数绑定异常
+   * @param exchange 当前 Web 交换上下文
+   * @return 标题为“绑定异常”的问题详情
+   */
   @ExceptionHandler(WebExchangeBindException.class)
   public ProblemDetail handleWebExchangeBindException(
       WebExchangeBindException e, ServerWebExchange exchange) {
@@ -58,6 +72,11 @@ public class GlobalWebfluxExceptionHandler implements HandleException {
     return problemDetail;
   }
 
+  /**
+   * 返回链路追踪器。
+   *
+   * @return 链路追踪器
+   */
   @Override
   public Tracer getTrace() {
     return tracer;

@@ -5,7 +5,7 @@ import tutorials4j.feature.oss.entity.FileDetailEntity;
 import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
 
 /**
- * TODO
+ * 对象存储文件详情数据访问接口，提供按访问地址查询文件记录的能力。
  *
  * @author Yun Jiao
  */

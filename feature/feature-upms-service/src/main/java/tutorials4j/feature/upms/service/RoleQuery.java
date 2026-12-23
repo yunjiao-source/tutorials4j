@@ -21,7 +21,7 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 角色查询条件，封装关键字、编码、启用状态、保留标识及创建时间范围等筛选字段。
  *
  * @author YunJiao Yang
  */
@@ -38,6 +38,7 @@ public class RoleQuery extends BaseQuery<RoleEntity> {
   private YesNoEnum enabled;
   private YesNoEnum reserved;
 
+  /** 根据当前查询字段构建角色筛选条件。 */
   @Override
   protected void addSpec() {
     addSpec(

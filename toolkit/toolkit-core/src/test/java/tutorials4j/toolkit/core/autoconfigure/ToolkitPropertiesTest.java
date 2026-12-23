@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import tutorials4j.toolkit.core.constant.PropertyConsts;
 
 /**
- * TODO
+ * {@link ToolkitProperties} 单元测试：默认配置与属性绑定。
  *
  * @author YunJiao Yang
  */
@@ -18,6 +18,7 @@ public class ToolkitPropertiesTest {
   private final ApplicationContextRunner contextRunner =
       new ApplicationContextRunner().withUserConfiguration(TestConfig.class);
 
+  /** 测试用配置，启用 ToolkitProperties 属性绑定。 */
   @Configuration(proxyBeanMethods = false)
   @EnableConfigurationProperties(ToolkitProperties.class)
   static class TestConfig {}

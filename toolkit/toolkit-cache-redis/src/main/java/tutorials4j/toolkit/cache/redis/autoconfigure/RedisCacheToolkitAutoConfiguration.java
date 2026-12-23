@@ -24,7 +24,7 @@ import tutorials4j.toolkit.core.context.SpelMethodBasedExpressionEvaluator;
 import tutorials4j.toolkit.json.component.ObjectMapperCreator;
 
 /**
- * TODO
+ * Redis 缓存工具包的 Spring Boot 自动配置，注册缓存管理器、Redis 模板、脚本执行器与分布式锁相关组件。
  *
  * @author YunJiao Yang
  */
@@ -34,11 +34,22 @@ import tutorials4j.toolkit.json.component.ObjectMapperCreator;
   RedisCacheToolkitProperties.class,
 })
 public class RedisCacheToolkitAutoConfiguration {
+  /** 初始化时输出自动配置日志。 */
   @PostConstruct
   public void postConstruct() {
     log.trace("[TOOLKIT-CACHE-REDIS] Redis Cache Toolkit Auto Configuration");
   }
 
+  /**
+   * 创建 Redis 缓存管理器创建器，注入配置、连接工厂及各类定制器。
+   *
+   * @param properties Redis 缓存配置属性
+   * @param factory Redis 连接工厂
+   * @param redisNamedCacheConfigurationCustomizers 缓存配置定制器提供者
+   * @param redisNamedCacheManagerCustomizers 缓存管理器定制器提供者
+   * @param genericJacksonJsonRedisSerializer JSON 值序列化器
+   * @return Redis 缓存管理器创建器
+   */
   @Bean
   RedisCacheManagerCreator redisCacheManagerCreator(
       RedisCacheToolkitProperties properties,
@@ -56,6 +67,12 @@ public class RedisCacheToolkitAutoConfiguration {
         genericJacksonJsonRedisSerializer);
   }
 
+  /**
+   * 创建基于统一 ObjectMapper 的 JSON Redis 序列化器。
+   *
+   * @param objectMapperCreator ObjectMapper 创建器
+   * @return JSON Redis 序列化器
+   */
   @Bean
   public GenericJacksonJsonRedisSerializer genericJacksonJsonRedisSerializer(
       ObjectMapperCreator objectMapperCreator) {
@@ -63,6 +80,14 @@ public class RedisCacheToolkitAutoConfiguration {
     return new GenericJacksonJsonRedisSerializer(objectMapperCreator.getInstance());
   }
 
+  /**
+   * 创建并初始化 Redis 模板装饰器，配置键前缀序列化与 JSON 值序列化。
+   *
+   * @param redisConnectionFactory Redis 连接工厂
+   * @param properties Redis 缓存配置属性
+   * @param genericJacksonJsonRedisSerializer JSON 值序列化器
+   * @return Redis 模板装饰器单例
+   */
   @Bean
   RedisTemplateDecorator redisTemplateDecorator(
       RedisConnectionFactory redisConnectionFactory,
@@ -89,12 +114,24 @@ public class RedisCacheToolkitAutoConfiguration {
     return RedisTemplateDecorator.instance;
   }
 
+  /**
+   * 创建 Redis 脚本执行器。
+   *
+   * @param redisTemplateDecorator Redis 模板装饰器
+   * @return Redis 脚本执行器
+   */
   @Bean
   RedisScriptExecutor redisScriptExecutor(RedisTemplateDecorator redisTemplateDecorator) {
     log.trace("[TOOLKIT-CACHE-REDIS] Redis Script Executor");
     return new RedisScriptExecutor(redisTemplateDecorator);
   }
 
+  /**
+   * 创建 Redis 分布式锁服务并注入脚本执行器。
+   *
+   * @param redisScriptExecutor Redis 脚本执行器
+   * @return Redis 分布式锁服务单例
+   */
   @Bean
   RedisLockService redisLockService(RedisScriptExecutor redisScriptExecutor) {
     log.trace("[TOOLKIT-CACHE-REDIS] Redis Lock Service");
@@ -102,6 +139,13 @@ public class RedisCacheToolkitAutoConfiguration {
     return RedisLockService.instance;
   }
 
+  /**
+   * 创建 Redis 分布式锁切面。
+   *
+   * @param spelMethodBasedExpressionEvaluator SpEL 表达式求值器
+   * @param redisLockService Redis 分布式锁服务
+   * @return 分布式锁切面
+   */
   @Bean
   RedisLockableAspect redisLockableAspect(
       SpelMethodBasedExpressionEvaluator spelMethodBasedExpressionEvaluator,
@@ -110,6 +154,12 @@ public class RedisCacheToolkitAutoConfiguration {
     return new RedisLockableAspect(spelMethodBasedExpressionEvaluator, redisLockService);
   }
 
+  /**
+   * 当前缓存类型为 Redis 时注册命名缓存管理器。
+   *
+   * @param redisCacheManagerCreator Redis 缓存管理器创建器
+   * @return Redis 命名缓存管理器
+   */
   @Bean
   @ConditionalOnRedisCacheType
   RedisNamedCacheManager redisNamedCacheManager(RedisCacheManagerCreator redisCacheManagerCreator) {

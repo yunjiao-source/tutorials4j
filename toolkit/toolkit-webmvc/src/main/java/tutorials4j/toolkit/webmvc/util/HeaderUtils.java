@@ -18,6 +18,12 @@ import tutorials4j.toolkit.core.constant.DefaultConsts;
  */
 public interface HeaderUtils {
 
+  /**
+   * 获取请求中的 User-Agent 请求头值。
+   *
+   * @param httpServletRequest HTTP 请求
+   * @return User-Agent 请求头值，不存在时返回 null
+   */
   static String getUserAgent(HttpServletRequest httpServletRequest) {
     return getHeader(httpServletRequest, "User-Agent");
   }

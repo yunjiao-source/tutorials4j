@@ -5,7 +5,9 @@ import java.util.List;
 import lombok.Data;
 
 /**
- * TODO
+ * 指标配置选项。
+ *
+ * <p>控制指标统计开关、全局标签以及需要统计的百分位。
  *
  * @author Yun Jiao
  */

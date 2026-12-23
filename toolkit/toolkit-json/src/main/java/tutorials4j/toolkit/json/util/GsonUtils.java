@@ -13,23 +13,34 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * TODO
+ * Gson 工具类，封装常用的 JSON 解析、序列化与反序列化操作，并提供可自定义的实例创建方式。
  *
  * @author YunJiao Yang
  */
 public class GsonUtils {
   private final Gson gson;
 
+  /**
+   * 使用指定的 Gson 实例创建工具类。
+   *
+   * @param gson Gson 实例
+   */
   private GsonUtils(Gson gson) {
     this.gson = gson;
   }
 
+  /**
+   * 基于给定的 GsonBuilder 供应器创建工具类实例。
+   *
+   * @param gsonBuilderSupplier GsonBuilder 供应器
+   * @return 新建的 Gson 工具类实例
+   */
   public static GsonUtils create(Supplier<GsonBuilder> gsonBuilderSupplier) {
     GsonBuilder gsonBuilder = gsonBuilderSupplier.get();
     return new GsonUtils(gsonBuilder.create());
   }
 
-  // 静态内部类持有者：延迟加载默认单例
+  /** 延迟加载默认单例的静态持有者。 */
   private static class Holder {
     private static final GsonUtils INSTANCE =
         create(
@@ -41,7 +52,11 @@ public class GsonUtils {
             });
   }
 
-  // 获取默认单例
+  /**
+   * 获取默认 Gson 工具类单例。
+   *
+   * @return 默认单例
+   */
   public static GsonUtils getInstance() {
     return Holder.INSTANCE;
   }

@@ -12,7 +12,7 @@ import tutorials4j.toolkit.core.constant.DefaultConsts;
 import tutorials4j.toolkit.core.context.SpelMethodBasedExpressionEvaluator;
 
 /**
- * TODO
+ * Redis 分布式锁切面，拦截标注 {@link RedisLockable} 的方法并在锁保护下执行。
  *
  * @author YunJiao Yang
  */
@@ -24,6 +24,14 @@ public class RedisLockableAspect {
   private final SpelMethodBasedExpressionEvaluator spelMethodBasedExpressionEvaluator;
   private final RedisLockService redisLockService;
 
+  /**
+   * 在 Redis 分布式锁保护下执行目标方法；过期时间大于 0 时使用固定租约模式，否则使用自动续期模式。
+   *
+   * @param joinPoint 连接点
+   * @param redisLockable 锁注解
+   * @return 目标方法返回值
+   * @throws Throwable 目标方法执行时抛出的异常
+   */
   @Around("@annotation(redisLockable)")
   public Object around(ProceedingJoinPoint joinPoint, RedisLockable redisLockable)
       throws Throwable {

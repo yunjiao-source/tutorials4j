@@ -35,6 +35,11 @@ public class BlockAttackInterceptorCustomizer implements MybatisPlusInterceptorC
     return 300;
   }
 
+  /**
+   * 返回该自定义器负责的内部拦截器类型。
+   *
+   * @return {@link BlockAttackInnerInterceptor} 类型
+   */
   @Override
   public Class<? extends InnerInterceptor> getInterceptorClass() {
     return BlockAttackInnerInterceptor.class;

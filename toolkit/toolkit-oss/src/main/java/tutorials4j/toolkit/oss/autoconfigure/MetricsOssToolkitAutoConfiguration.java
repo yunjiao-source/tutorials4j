@@ -15,7 +15,7 @@ import tutorials4j.toolkit.oss.metrics.FileStorageMetricsCollector;
 import tutorials4j.toolkit.oss.metrics.MetricsFileStorageAspect;
 
 /**
- * TODO
+ * OSS 指标监控自动配置，在存在 {@link MeterRegistry} 且未禁用指标功能时，注册文件存储指标收集器与指标切面。
  *
  * @author Yun Jiao
  */
@@ -28,11 +28,19 @@ import tutorials4j.toolkit.oss.metrics.MetricsFileStorageAspect;
     havingValue = "true",
     matchIfMissing = true)
 public class MetricsOssToolkitAutoConfiguration {
+  /** 输出 OSS 指标自动配置加载日志。 */
   @PostConstruct
   public void postConstruct() {
     log.trace("[TOOLKIT-OSS] Metrics Oss Toolkit Auto Configuration");
   }
 
+  /**
+   * 注册文件存储指标收集器。
+   *
+   * @param registry 指标注册表
+   * @param properties OSS 配置属性
+   * @return 文件存储指标收集器
+   */
   @Bean
   @ConditionalOnMissingBean
   FileStorageMetricsCollector fileStorageMetricsCollector(
@@ -41,6 +49,13 @@ public class MetricsOssToolkitAutoConfiguration {
     return new FileStorageMetricsCollector(registry, properties.getMetrics());
   }
 
+  /**
+   * 注册文件存储指标切面。
+   *
+   * @param collector 文件存储指标收集器
+   * @param registry 指标注册表
+   * @return 文件存储指标切面
+   */
   @Bean
   @Order(Ordered.HIGHEST_PRECEDENCE)
   @ConditionalOnMissingBean

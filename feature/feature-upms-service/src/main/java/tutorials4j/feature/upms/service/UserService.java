@@ -31,7 +31,7 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
 import tutorials4j.toolkit.data.hibernate.domain.BaseService;
 
 /**
- * TODO
+ * 用户业务服务，负责用户的创建、更新、删除、查询以及角色分配。
  *
  * @author YunJiao Yang
  */
@@ -45,11 +45,23 @@ public class UserService implements BaseService<UserEntity, String> {
   private final PasswordEncoder passwordEncoder;
   private final UpmsFeatureProperties properties;
 
+  /**
+   * 获取用户仓储。
+   *
+   * @return 用户仓储
+   */
   @Override
   public BaseRepository<UserEntity, String> getRepository() {
     return userRepository;
   }
 
+  /**
+   * 创建用户。密码为空时随机生成密码；未指定时补充账号与凭据过期时间，密码统一加密后保存。
+   *
+   * @param model 用户创建信息
+   * @return 保存后的用户实体
+   * @throws IllegalArgumentException 当 model 为 null 时抛出
+   */
   public UserEntity create(@Valid UserCreateDTO model) {
     Assert.notNull(model, "model must not be null");
     UserEntity entity = new UserEntity();
@@ -71,6 +83,15 @@ public class UserService implements BaseService<UserEntity, String> {
     return userRepository.save(entity);
   }
 
+  /**
+   * 更新用户信息。
+   *
+   * @param id 用户主键
+   * @param dto 用户更新信息
+   * @return 更新后的用户实体
+   * @throws IllegalArgumentException 当 dto 为 null 时抛出
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当用户不存在时抛出
+   */
   @Transactional(rollbackFor = Exception.class)
   public UserEntity update(String id, @Valid UserUpdateDTO dto) {
     Assert.notNull(dto, "dto must not be null");
@@ -80,11 +101,23 @@ public class UserService implements BaseService<UserEntity, String> {
     return userRepository.save(entity);
   }
 
+  /**
+   * 删除指定用户，用户不存在时忽略。
+   *
+   * @param id 用户主键
+   */
   @Transactional(rollbackFor = Exception.class)
   public void delete(String id) {
     userRepository.findById(id).ifPresent(userRepository::delete);
   }
 
+  /**
+   * 根据用户名查询用户。
+   *
+   * @param username 用户名
+   * @return 用户实体
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当用户不存在时抛出
+   */
   public UserEntity findByUsername(String username) {
     Assert.hasText("username", "username must not be null or empty");
     return userRepository
@@ -93,12 +126,27 @@ public class UserService implements BaseService<UserEntity, String> {
             () -> UpmsFeatureErrorCode.ACCOUNT_NOT_FOUND.throwed().param("username", username));
   }
 
+  /**
+   * 根据用户名查询用户并转换为用户模型，查询结果按用户名缓存。
+   *
+   * @param username 用户名
+   * @return 用户模型
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当用户不存在时抛出
+   */
   @Cacheable(value = CACHEABLE_USER, key = "#username")
   public UserModel findUserModelByUserName(String username) {
     UserEntity entity = findByUsername(username);
     return ConverterUtils.getInstance().convertUserEntity.apply(entity);
   }
 
+  /**
+   * 为用户覆盖设置角色集合。
+   *
+   * @param id 用户主键
+   * @param roles 角色编码集合
+   * @return 更新后的用户实体
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当用户不存在时抛出
+   */
   @Transactional(rollbackFor = Exception.class)
   public UserEntity addRoles(String id, Collection<String> roles) {
     UserEntity entity = fetchById(id);

@@ -16,75 +16,113 @@ import tutorials4j.feature.upms.entity.MenuType;
 import tutorials4j.toolkit.core.model.YesNoEnum;
 
 /**
- * TODO
+ * 菜单视图对象，用于返回菜单信息，并支持由实体转换及构建为带路由元信息的树形结构。
  *
  * @author Yun Jiao
  */
 @Getter
 @Setter
 public class MenuVO extends UpmsVO {
+  /** 父级菜单标识 */
   private String parentId;
 
+  /** 路由路径 */
   private String path;
 
+  /** 路由名称 */
   private String name;
 
+  /** 路由组件 */
   private String component;
 
+  /** 重定向地址 */
   private String redirect;
 
+  /** 菜单类型 */
   private MenuType type;
 
+  /** 激活图标 */
   private String activeIcon;
 
+  /** 当前激活菜单路径 */
   private String activePath;
 
+  /** 是否固定标签页 */
   private YesNoEnum affixTab;
 
+  /** 固定标签页排序值 */
   private Integer affixTabOrder;
 
+  /** 访问所需权限标识 */
   private String authority;
 
+  /** 徽标内容 */
   private String badge;
 
+  /** 徽标类型 */
   private String badgeType;
 
+  /** 徽标颜色 */
   private String badgeVariants;
 
+  /** 子级是否在菜单中隐藏 */
   private YesNoEnum hideChildrenInMenu;
 
+  /** 是否在面包屑中隐藏 */
   private YesNoEnum hideInBreadcrumb;
 
+  /** 是否在菜单中隐藏 */
   private YesNoEnum hideInMenu;
 
+  /** 是否在标签页中隐藏 */
   private YesNoEnum hideInTab;
 
+  /** 图标 */
   private String icon;
 
+  /** 内嵌页面地址 */
   private String iframeSrc;
 
+  /** 是否开启页面缓存 */
   private YesNoEnum keepAlive;
 
+  /** 外链跳转路径 */
   private String link;
 
+  /** 标签页最大打开数量 */
   private Integer maxNumOfOpenTab;
 
+  /** 是否不使用基础布局 */
   private YesNoEnum noBasicLayout;
 
+  /** 是否在新窗口打开 */
   private YesNoEnum openInNewWindow;
 
+  /** 排序值 */
   private Integer order;
 
+  /** 菜单携带参数 */
   private String query;
 
+  /** 标题名称 */
   private String title;
 
+  /** 完整标题，由父级完整标题与当前标题拼接而成 */
   private String fullTitle;
 
+  /** 启用状态 */
   private YesNoEnum enabled;
 
+  /** 数据保留标记 */
   private YesNoEnum reserved;
 
+  /**
+   * 将菜单实体转换为菜单视图对象。
+   *
+   * @param entity 菜单实体
+   * @return 菜单视图对象
+   * @throws IllegalArgumentException 当 {@code entity} 为 {@code null} 时抛出
+   */
   public static MenuVO of(MenuEntity entity) {
     Assert.notNull(entity, "entity must not be null");
 
@@ -93,12 +131,27 @@ public class MenuVO extends UpmsVO {
     return vo;
   }
 
+  /**
+   * 将菜单实体集合转换为菜单视图对象列表。
+   *
+   * @param entities 菜单实体集合
+   * @return 菜单视图对象列表
+   * @throws IllegalArgumentException 当 {@code entities} 为 {@code null} 时抛出
+   */
   public static List<MenuVO> of(Collection<MenuEntity> entities) {
     Assert.notNull(entities, "entity must not be null");
 
     return entities.stream().map(MenuVO::of).toList();
   }
 
+  /**
+   * 将菜单视图列表构建为树形结构，并填充路由与元信息。
+   *
+   * @param menus 菜单视图列表
+   * @param rootId 根节点标识
+   * @return 树形结构列表
+   * @throws IllegalArgumentException 当 {@code menus} 为 {@code null} 时抛出
+   */
   public static List<Tree<String>> toTree(List<MenuVO> menus, String rootId) {
     Assert.notNull(menus, "menus must not be null");
 
@@ -161,6 +214,13 @@ public class MenuVO extends UpmsVO {
         });
   }
 
+  /**
+   * 将菜单视图列表构建为树形结构，根节点标识为 {@code null}。
+   *
+   * @param menus 菜单视图列表
+   * @return 树形结构列表
+   * @throws IllegalArgumentException 当 {@code menus} 为 {@code null} 时抛出
+   */
   public static List<Tree<String>> toTree(List<MenuVO> menus) {
     return toTree(menus, null);
   }

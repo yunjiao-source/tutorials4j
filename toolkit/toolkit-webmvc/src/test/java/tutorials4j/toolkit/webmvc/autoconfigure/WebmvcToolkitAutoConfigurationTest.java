@@ -21,7 +21,8 @@ import org.springframework.util.ClassUtils;
 import tutorials4j.toolkit.webmvc.component.GlobalWebmvcExceptionHandler;
 
 /**
- * TODO
+ * WebmvcToolkitAutoConfiguration 的自动配置测试：验证 Servlet Web 应用下的处理器装配、Bean 回退、 自动配置清单加载以及非 Servlet Web
+ * 场景下不装配等行为。
  *
  * @author YunJiao Yang
  */
@@ -153,6 +154,7 @@ public class WebmvcToolkitAutoConfigurationTest {
   // 测试用配置
   // ---------------------------------------------------------------------
 
+  /** 提供 Tracer Bean 的测试配置。 */
   @Configuration(proxyBeanMethods = false)
   static class TracerConfiguration {
 
@@ -162,6 +164,7 @@ public class WebmvcToolkitAutoConfigurationTest {
     }
   }
 
+  /** 提供自定义 GlobalWebmvcExceptionHandler Bean 的测试配置。 */
   @Configuration(proxyBeanMethods = false)
   static class CustomHandlerConfiguration {
 

@@ -38,6 +38,7 @@ class HibernateDataToolkitAutoConfigurationTest {
           .withConfiguration(AutoConfigurations.of(HibernateDataToolkitAutoConfiguration.class))
           .withUserConfiguration(JpaMappingContextTestConfig.class);
 
+  /** 提供 mock 的 JPA 元模型上下文，使 {@code @EnableJpaAuditing} 在测试中可用。 */
   @Configuration(proxyBeanMethods = false)
   static class JpaMappingContextTestConfig {
     @Bean

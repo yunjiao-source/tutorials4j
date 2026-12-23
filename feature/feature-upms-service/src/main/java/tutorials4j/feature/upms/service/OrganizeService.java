@@ -22,7 +22,7 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
 import tutorials4j.toolkit.data.hibernate.domain.BaseService;
 
 /**
- * TODO
+ * 组织业务服务，负责组织的查询、维护以及组织关联角色查询。
  *
  * @author Yun Jiao
  */
@@ -33,22 +33,48 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseService;
 public class OrganizeService implements BaseService<OrganizeEntity, String> {
   private final OrganizeRepository organizeRepository;
 
+  /**
+   * 获取组织仓储。
+   *
+   * @return 组织仓储
+   */
   @Override
   public BaseRepository<OrganizeEntity, String> getRepository() {
     return organizeRepository;
   }
 
+  /**
+   * 查询根组织，可按启用状态过滤。
+   *
+   * @param allEnabled 启用状态集合
+   * @return 根组织列表
+   */
   public List<OrganizeEntity> findAllRoot(Collection<YesNoEnum> allEnabled) {
     return organizeRepository.findAll(
         OrganizeSpecification.allRoot().and(OrganizeSpecification.enabledIn(allEnabled)));
   }
 
+  /**
+   * 查询指定父组织下的子组织，可按启用状态过滤。
+   *
+   * @param parentId 父组织主键
+   * @param allEnabled 启用状态集合
+   * @return 子组织列表
+   */
   public List<OrganizeEntity> findAllChild(String parentId, Collection<YesNoEnum> allEnabled) {
     return organizeRepository.findAll(
         OrganizeSpecification.parentIdEqual(parentId)
             .and(OrganizeSpecification.enabledIn(allEnabled)));
   }
 
+  /**
+   * 创建组织，指定父组织时建立父子关系。
+   *
+   * @param dto 组织信息
+   * @return 保存后的组织实体
+   * @throws IllegalArgumentException 当 dto 为 null 时抛出
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当父组织不存在时抛出
+   */
   public OrganizeEntity create(@Valid OrganizeDTO dto) {
     Assert.notNull(dto, "dto must not be null");
     OrganizeEntity entity = new OrganizeEntity();
@@ -60,6 +86,15 @@ public class OrganizeService implements BaseService<OrganizeEntity, String> {
     return organizeRepository.save(entity);
   }
 
+  /**
+   * 更新组织信息。
+   *
+   * @param id 组织主键
+   * @param dto 组织信息
+   * @return 更新后的组织实体
+   * @throws IllegalArgumentException 当 dto 为 null 时抛出
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当组织不存在时抛出
+   */
   @Transactional(rollbackFor = Exception.class)
   public OrganizeEntity update(String id, @Valid OrganizeDTO dto) {
     Assert.notNull(dto, "dto must not be null");
@@ -69,6 +104,12 @@ public class OrganizeService implements BaseService<OrganizeEntity, String> {
     return organizeRepository.save(entity);
   }
 
+  /**
+   * 删除指定组织；存在下级组织时拒绝删除。
+   *
+   * @param id 组织主键
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当存在下级组织时抛出
+   */
   @Transactional(rollbackFor = Exception.class)
   public void delete(String id) {
     // 判断是否存在下级组织，有下级不能删除
@@ -79,18 +120,37 @@ public class OrganizeService implements BaseService<OrganizeEntity, String> {
     organizeRepository.findById(id).ifPresent(organizeRepository::delete);
   }
 
+  /**
+   * 查询指定组织的子组织列表。
+   *
+   * @param parentId 组织主键
+   * @return 子组织列表
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当组织不存在时抛出
+   */
   @Transactional(rollbackFor = Exception.class)
   public List<OrganizeEntity> findChildrenById(String parentId) {
     OrganizeEntity entity = fetchById(parentId);
     return entity.getChildren();
   }
 
+  /**
+   * 查询组织关联的角色集合。
+   *
+   * @param parentId 组织主键
+   * @return 角色集合
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当组织不存在时抛出
+   */
   @Transactional(rollbackFor = Exception.class)
   public Set<RoleEntity> findRolesById(String parentId) {
     OrganizeEntity entity = fetchById(parentId);
     return entity.getRoles();
   }
 
+  /**
+   * 查询所有启用的组织。
+   *
+   * @return 启用组织列表
+   */
   public List<OrganizeEntity> findAllValid() {
     OrganizeQuery query = OrganizeQuery.builder().enabled(YesNoEnum.yes).build();
     return findAll(query);

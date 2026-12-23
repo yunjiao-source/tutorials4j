@@ -49,6 +49,7 @@ class BlockLockTaskRunnerTest {
     RedissonLockServiceTestFixture.resetLocks();
   }
 
+  /** 自动续期任务运行器的测试实现，记录任务执行并支持模拟任务失败。 */
   static class AutoRenewalRunner implements AutoRenewalBlockLockTaskRunner {
     final List<Map<String, String>> executions = new ArrayList<>();
     boolean failing;
@@ -67,6 +68,7 @@ class BlockLockTaskRunnerTest {
     }
   }
 
+  /** 固定租约任务运行器的测试实现，记录任务执行并支持模拟任务失败。 */
   static class FixedLeaseRunner implements FixedLeaseBlockLockTaskRunner {
     final List<Map<String, String>> executions = new ArrayList<>();
     boolean failing;

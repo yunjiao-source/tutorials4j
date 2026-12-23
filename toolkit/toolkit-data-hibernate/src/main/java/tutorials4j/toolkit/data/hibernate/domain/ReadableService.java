@@ -13,8 +13,12 @@ import tutorials4j.toolkit.data.domain.Entity;
 import tutorials4j.toolkit.data.exception.DataErrorCode;
 
 /**
- * TODO
+ * 只读实体服务接口，封装对底层 {@link BaseRepository} 的查询委托。
  *
+ * <p>提供按主键查询、条件查询、排序与分页等常用读取方法，各方法默认委托给 {@link #getRepository()} 返回的仓储实现。
+ *
+ * @param <E> 实体类型
+ * @param <ID> 主键类型
  * @author YunJiao Yang
  */
 public interface ReadableService<E extends Entity, ID extends Serializable> {
@@ -31,6 +35,7 @@ public interface ReadableService<E extends Entity, ID extends Serializable> {
    *
    * @param id 主键
    * @return 实体
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 实体不存在时抛出
    */
   default E fetchById(ID id) {
     return getRepository()
@@ -38,6 +43,12 @@ public interface ReadableService<E extends Entity, ID extends Serializable> {
         .orElseThrow(() -> DataErrorCode.FIND_ENTITY_NOT_EXISTS.throwed().param("id", id));
   }
 
+  /**
+   * 根据主键查找实体。
+   *
+   * @param id 主键
+   * @return 包含实体的 Optional，不存在时为空
+   */
   default Optional<E> findById(ID id) {
     return getRepository().findById(id);
   }
@@ -213,25 +224,47 @@ public interface ReadableService<E extends Entity, ID extends Serializable> {
   }
 
   /**
-   * 分页查询并指定排序方向（不指定排序属性时使用默认）。
+   * 分页查询并指定排序方向。
+   *
+   * <p>当前实现未提供排序属性，Spring Data 构造分页请求时会抛出 {@link IllegalArgumentException}。
    *
    * @param pageNumber 页码
    * @param pageSize 每页大小
    * @param direction 排序方向
    * @return 分页结果
+   * @throws IllegalArgumentException Spring Data 要求至少提供一个排序属性
    */
   default Page<E> findByPage(int pageNumber, int pageSize, Sort.Direction direction) {
     return findByPage(PageRequest.of(pageNumber, pageSize, direction));
   }
 
+  /**
+   * 按查询条件分页查询实体。
+   *
+   * @param query 查询条件
+   * @param pageable 分页参数
+   * @return 分页结果
+   */
   default Page<E> findByPage(BaseQuery<E> query, Pageable pageable) {
     return getRepository().findAll(query, pageable);
   }
 
+  /**
+   * 按查询条件查询实体列表。
+   *
+   * @param query 查询条件
+   * @return 实体列表
+   */
   default List<E> findAll(BaseQuery<E> query) {
     return getRepository().findAll(query);
   }
 
+  /**
+   * 按查询条件统计实体数量。
+   *
+   * @param query 查询条件
+   * @return 符合条件的记录数
+   */
   default long count(BaseQuery<E> query) {
     return getRepository().count(query);
   }

@@ -5,7 +5,7 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * TODO
+ * p6spy 日志格式化策略，以统一格式输出时间、连接、耗时、类别与 SQL。
  *
  * @author YunJiao Yang
  */
@@ -13,6 +13,18 @@ public class LoggingMessageFormattingStrategy implements MessageFormattingStrate
   private static final DateTimeFormatter FORMATTER =
       DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
 
+  /**
+   * 格式化 p6spy 捕获的 SQL 执行信息。
+   *
+   * @param connectionId 数据库连接 ID
+   * @param now 日志框架传入的时间文本（未使用）
+   * @param elapsed SQL 执行耗时（毫秒）
+   * @param category 语句类别
+   * @param prepared 预编译 SQL（未使用）
+   * @param sql 实际执行的 SQL
+   * @param url 数据库连接地址（未使用）
+   * @return 格式化后的日志文本
+   */
   @Override
   public String formatMessage(
       int connectionId,

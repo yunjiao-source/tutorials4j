@@ -19,7 +19,7 @@ import tutorials4j.toolkit.core.model.UserStatus;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 用户查询条件，封装用户名、性别、状态及账号与凭据过期时间等筛选字段。
  *
  * @author Yun Jiao
  */
@@ -39,6 +39,7 @@ public class UserQuery extends BaseQuery<UserEntity> {
 
   private Duration credentialsExpire;
 
+  /** 根据当前查询字段构建用户筛选条件。 */
   @Override
   protected void addSpec() {
     addSpec(nameLike(name))

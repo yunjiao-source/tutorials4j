@@ -27,7 +27,7 @@ import org.dromara.x.file.storage.core.upload.UploadPartPretreatment;
 import org.springframework.util.StringUtils;
 
 /**
- * TODO
+ * 文件存储指标切面，在文件操作前后采集成功、失败、耗时与活跃任务数等指标。
  *
  * @author Yun Jiao
  */
@@ -51,6 +51,16 @@ public class MetricsFileStorageAspect implements FileStorageAspect {
     return fileInfo != null ? fileInfo.getSize() : 0L;
   }
 
+  /**
+   * 上传文件并采集耗时、成功/失败次数与活跃任务数指标。
+   *
+   * @param chain 上传切面链
+   * @param fileInfo 文件信息
+   * @param pre 上传预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 上传后的文件信息，失败时可能为 {@code null}
+   */
   @Override
   public FileInfo uploadAround(
       UploadAspectChain chain,
@@ -80,6 +90,16 @@ public class MetricsFileStorageAspect implements FileStorageAspect {
     }
   }
 
+  /**
+   * 初始化手动分片上传并采集相关指标。
+   *
+   * @param chain 分片上传初始化切面链
+   * @param fileInfo 文件信息
+   * @param pre 分片上传初始化预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 初始化后的文件信息，失败时可能为 {@code null}
+   */
   @Override
   public FileInfo initiateMultipartUploadAround(
       InitiateMultipartUploadAspectChain chain,
@@ -110,6 +130,15 @@ public class MetricsFileStorageAspect implements FileStorageAspect {
     }
   }
 
+  /**
+   * 上传分片并采集分片大小、耗时与成功/失败次数等指标。
+   *
+   * @param chain 分片上传切面链
+   * @param pre 分片上传预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 上传后的分片信息，失败时可能为 {@code null}
+   */
   @Override
   public FilePartInfo uploadPart(
       UploadPartAspectChain chain,
@@ -138,6 +167,16 @@ public class MetricsFileStorageAspect implements FileStorageAspect {
     }
   }
 
+  /**
+   * 完成手动分片上传并采集相关指标。
+   *
+   * @param chain 分片上传完成切面链
+   * @param pre 分片上传完成预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @param contentTypeDetect 内容类型探测器
+   * @return 完成后的文件信息，失败时可能为 {@code null}
+   */
   @Override
   public FileInfo completeMultipartUploadAround(
       CompleteMultipartUploadAspectChain chain,
@@ -169,6 +208,15 @@ public class MetricsFileStorageAspect implements FileStorageAspect {
     }
   }
 
+  /**
+   * 取消手动分片上传并采集相关指标。
+   *
+   * @param chain 分片上传取消切面链
+   * @param pre 分片上传取消预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 取消后的文件信息，失败时可能为 {@code null}
+   */
   @Override
   public FileInfo abortMultipartUploadAround(
       AbortMultipartUploadAspectChain chain,
@@ -199,6 +247,15 @@ public class MetricsFileStorageAspect implements FileStorageAspect {
     }
   }
 
+  /**
+   * 删除文件并采集成功/失败次数与耗时指标。
+   *
+   * @param chain 删除切面链
+   * @param fileInfo 文件信息
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 删除成功返回 {@code true}
+   */
   @Override
   public boolean deleteAround(
       DeleteAspectChain chain,
@@ -224,6 +281,14 @@ public class MetricsFileStorageAspect implements FileStorageAspect {
     }
   }
 
+  /**
+   * 下载文件并采集耗时、成功/失败次数与活跃任务数指标。
+   *
+   * @param chain 下载切面链
+   * @param fileInfo 文件信息
+   * @param fileStorage 存储平台
+   * @param consumer 输入流消费回调
+   */
   @Override
   public void downloadAround(
       DownloadAspectChain chain,

@@ -82,6 +82,7 @@ class BaseRuntimeExceptionTest {
     assertThat(exception.getCause()).isInstanceOf(IllegalStateException.class);
   }
 
+  /** 测试用自定义运行时异常。 */
   static class CustomException extends BaseRuntimeException {
     CustomException(Throwable cause) {
       super("自定义异常", cause);

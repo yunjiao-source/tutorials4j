@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Bean;
 import tutorials4j.toolkit.satoken.strategy.CompositeSaFilterAuthStrategy;
 
 /**
- * TODO
+ * 响应式 Web 应用的 Sa-Token 安全工具包自动配置，负责装配 SaReactorFilter， 并绑定请求范围、鉴权策略与异常处理策略。
  *
  * @author YunJiao Yang
  */
@@ -21,11 +21,20 @@ import tutorials4j.toolkit.satoken.strategy.CompositeSaFilterAuthStrategy;
 @ConditionalOnClass(SaReactorFilter.class)
 @ConditionalOnWebApplication(type = Type.REACTIVE)
 public class ReactorSaTokenSecurityToolkitAutoConfiguration {
+  /** 启动时输出跟踪日志，标识响应式 Sa-Token 安全工具包自动配置已加载。 */
   @PostConstruct
   public void postConstruct() {
     log.trace("[TOOLKIT-SA-TOKEN] Reactor Sa-Token Security Toolkit Auto Configuration");
   }
 
+  /**
+   * 创建响应式 Sa-Token 过滤器，并应用配置中的包含/排除路由、鉴权策略、前置策略和异常处理策略。
+   *
+   * @param saFilterErrorStrategy 过滤器异常处理策略
+   * @param strategy 组合鉴权策略
+   * @param properties 安全工具包配置
+   * @return 配置完成的响应式 Sa-Token 过滤器
+   */
   @Bean
   SaReactorFilter saReactorFilter(
       SaFilterErrorStrategy saFilterErrorStrategy,

@@ -26,6 +26,7 @@ import tutorials4j.toolkit.data.domain.VersionEntity;
  */
 class BaseEntityTest {
 
+  /** 用于测试 {@link BaseEntity} 的实体子类。 */
   static class TestEntity extends BaseEntity<Long> {}
 
   private static Field field(String name) throws NoSuchFieldException {

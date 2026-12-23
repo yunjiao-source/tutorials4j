@@ -169,6 +169,7 @@ class AuditMetaObjectHandlerTest {
     assertThat(entity.getLastModifiedDate()).isNotNull();
   }
 
+  /** 用于测试审计字段填充的实体，包含创建与更新字段。 */
   @TableName("test_audit_entity")
   static class TestEntity {
     @TableId private Long id;
@@ -236,6 +237,7 @@ class AuditMetaObjectHandlerTest {
     }
   }
 
+  /** 用于测试仅更新填充字段的实体。 */
   @TableName("test_update_only_entity")
   static class UpdateOnlyEntity {
     @TableId private Long id;

@@ -225,5 +225,6 @@ class RedisCacheToolkitAutoConfigurationTest {
     assertThat(ClassUtils.resolveClassName(expectedName, classLoader)).isNotNull();
   }
 
+  /** 非白名单的 Map 子类，用于验证反序列化时的类型校验。 */
   public static class MyHashMap extends HashMap<String, String> {}
 }

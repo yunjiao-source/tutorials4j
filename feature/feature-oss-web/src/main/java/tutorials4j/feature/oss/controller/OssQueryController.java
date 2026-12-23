@@ -18,7 +18,7 @@ import tutorials4j.feature.oss.service.FileDetailService;
 import tutorials4j.feature.oss.util.FileStorageSpringEntityConvert;
 
 /**
- * TODO
+ * 对象存储文件查询控制器，提供文件详情、分片信息与分页查询接口。
  *
  * @author Yun Jiao
  */
@@ -29,12 +29,24 @@ public class OssQueryController {
   private final FileDetailService fileDetailService;
   private final FilePartDetailRepository filePartDetailRepository;
 
+  /**
+   * 查询文件详情。
+   *
+   * @param id 文件 ID
+   * @return 文件信息
+   */
   @GetMapping("{id}")
   public FileInfo fileInfo(@PathVariable("id") String id) {
     FileDetailEntity entity = fileDetailService.fetchById(id);
     return FileStorageSpringEntityConvert.convert(entity);
   }
 
+  /**
+   * 查询指定文件的分片信息。
+   *
+   * @param id 文件 ID
+   * @return 分片信息列表
+   */
   @GetMapping("{id}/part")
   public List<FilePartInfo> filePartInfos(@PathVariable("id") String id) {
     FileDetailEntity entity = fileDetailService.fetchById(id);
@@ -45,6 +57,13 @@ public class OssQueryController {
     return filePartInfos;
   }
 
+  /**
+   * 分页查询文件信息。
+   *
+   * @param query 查询条件
+   * @param pageable 分页参数
+   * @return 文件信息分页结果
+   */
   @GetMapping("page")
   public PagedModel<FileInfo> findPage(FileDetailQuery query, Pageable pageable) {
     Page<FileDetailEntity> page = fileDetailService.findByPage(query, pageable);

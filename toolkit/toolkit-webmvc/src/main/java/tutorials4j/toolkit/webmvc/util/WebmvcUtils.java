@@ -11,11 +11,16 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 /**
- * TODO
+ * Spring MVC 请求工具类，提供当前请求、客户端真实 IP 解析以及私有或保留地址判断等静态方法。
  *
  * @author YunJiao Yang
  */
 public interface WebmvcUtils {
+  /**
+   * 获取当前请求的 Servlet 请求属性。
+   *
+   * @return Servlet 请求属性，不存在或类型不符时返回 null
+   */
   static ServletRequestAttributes getRequestAttributes() {
     try {
       RequestAttributes attributes = RequestContextHolder.getRequestAttributes();
@@ -25,6 +30,11 @@ public interface WebmvcUtils {
     }
   }
 
+  /**
+   * 获取当前请求的 HttpServletRequest。
+   *
+   * @return 当前请求，不存在时返回 null
+   */
   static HttpServletRequest getRequest() {
     try {
       return getRequestAttributes().getRequest();
@@ -33,6 +43,12 @@ public interface WebmvcUtils {
     }
   }
 
+  /**
+   * 获取客户端真实 IP，优先从代理请求头读取，取不到时回退到直连地址。
+   *
+   * @param request HTTP 请求
+   * @return 客户端 IP
+   */
   static String getClientIp(HttpServletRequest request) {
     for (String header : HTTP_HEADER_IP_LIST) {
       String ip = request.getHeader(header);
@@ -48,6 +64,12 @@ public interface WebmvcUtils {
     return request.getRemoteAddr();
   }
 
+  /**
+   * 判断 IP 是否为私有或保留地址（站点本地、回环、链路本地、通配或组播地址）。
+   *
+   * @param ip IP 地址
+   * @return 属于私有或保留地址时返回 true，地址无法解析时返回 false
+   */
   static boolean isPrivateOrReserved(String ip) {
     try {
       InetAddress addr = InetAddress.getByName(ip);

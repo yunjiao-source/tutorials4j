@@ -43,6 +43,7 @@ class MybatisPlusDataToolkitAutoConfigurationTest {
       new ApplicationContextRunner()
           .withConfiguration(AutoConfigurations.of(MybatisPlusDataToolkitAutoConfiguration.class));
 
+  /** 提供自定义 {@link MetaObjectHandler} 的测试配置。 */
   @Configuration(proxyBeanMethods = false)
   static class CustomMetaObjectHandlerConfig {
     static final MetaObjectHandler CUSTOM = mock(MetaObjectHandler.class);
@@ -53,6 +54,7 @@ class MybatisPlusDataToolkitAutoConfigurationTest {
     }
   }
 
+  /** 提供自定义 {@link MybatisPlusInterceptor} 的测试配置。 */
   @Configuration(proxyBeanMethods = false)
   static class CustomInterceptorConfig {
     static final MybatisPlusInterceptor CUSTOM = new MybatisPlusInterceptor();
@@ -63,6 +65,7 @@ class MybatisPlusDataToolkitAutoConfigurationTest {
     }
   }
 
+  /** 提供高优先级拦截器自定义器的测试配置。 */
   @Configuration(proxyBeanMethods = false)
   static class CustomCustomizerConfig {
     static final InnerInterceptor CUSTOM_INNER = mock(InnerInterceptor.class);

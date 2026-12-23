@@ -16,10 +16,13 @@ import tutorials4j.toolkit.data.hibernate.generator.SnowflakeIdGenerator;
  */
 class BaseIdEntityTest {
 
+  /** 用于测试 {@link BaseIdEntity} 的实体子类。 */
   static class TestIdEntity extends BaseIdEntity<Long> {}
 
+  /** 用于验证不同类型实体不相等。 */
   static class OtherIdEntity extends BaseIdEntity<Long> {}
 
+  /** 用于验证子类实体与父类实体不相等。 */
   static class SubTestIdEntity extends TestIdEntity {}
 
   private static TestIdEntity entity(Long id) {

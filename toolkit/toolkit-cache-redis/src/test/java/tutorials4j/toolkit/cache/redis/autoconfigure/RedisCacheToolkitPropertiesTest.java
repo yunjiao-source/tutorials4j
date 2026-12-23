@@ -21,6 +21,7 @@ class RedisCacheToolkitPropertiesTest {
   private final ApplicationContextRunner contextRunner =
       new ApplicationContextRunner().withUserConfiguration(TestConfig.class);
 
+  /** 启用缓存配置属性绑定的测试配置。 */
   @Configuration(proxyBeanMethods = false)
   @EnableConfigurationProperties(RedisCacheToolkitProperties.class)
   static class TestConfig {}

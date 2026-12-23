@@ -21,6 +21,7 @@ class ToolkitSimpleModuleTest {
   private final ObjectMapper mapper =
       JsonMapper.builder().addModule(new ToolkitSimpleModule()).build();
 
+  /** 用于验证 Long 字段序列化行为的测试数据对象 */
   static class ValueHolder {
     private long primitiveValue;
     private Long boxedValue;

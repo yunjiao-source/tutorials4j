@@ -13,7 +13,7 @@ import tutorials4j.feature.upms.service.AuthHistoryQuery;
 import tutorials4j.feature.upms.service.AuthHistoryService;
 
 /**
- * TODO
+ * 认证历史控制器，提供认证历史的分页查询接口。
  *
  * @author Yun Jiao
  */
@@ -23,6 +23,13 @@ import tutorials4j.feature.upms.service.AuthHistoryService;
 public class AuthHistoryUpmsController {
   private final AuthHistoryService authHistoryService;
 
+  /**
+   * 分页查询认证历史记录，并补充每条记录关联的用户信息。
+   *
+   * @param query 查询条件
+   * @param pageable 分页参数
+   * @return 认证历史分页结果
+   */
   @GetMapping("page")
   public PagedModel<AuthHistoryVO> getByPage(AuthHistoryQuery query, Pageable pageable) {
     Page<AuthHistoryEntity> entities = authHistoryService.findByPage(query, pageable);

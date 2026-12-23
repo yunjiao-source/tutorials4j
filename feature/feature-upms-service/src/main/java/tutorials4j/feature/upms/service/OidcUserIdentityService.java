@@ -15,7 +15,7 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
 import tutorials4j.toolkit.data.hibernate.domain.BaseService;
 
 /**
- * TODO
+ * OIDC 用户身份业务服务，负责 OpenID 与 UnionID 身份绑定记录的创建。
  *
  * @author YunJiao Yang
  */
@@ -25,11 +25,24 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseService;
 public class OidcUserIdentityService implements BaseService<OidcUserIdentityEntity, String> {
   private final OidcUserIdentityRepository oidcUserIdentityRepository;
 
+  /**
+   * 获取 OIDC 用户身份仓储。
+   *
+   * @return OIDC 用户身份仓储
+   */
   @Override
   public BaseRepository<OidcUserIdentityEntity, String> getRepository() {
     return oidcUserIdentityRepository;
   }
 
+  /**
+   * 根据 OpenID 创建用户身份绑定记录，相同用户与客户端的并发创建由 Redis 锁保护。
+   *
+   * @param model OpenID 创建信息
+   * @return 保存后的身份实体
+   * @throws IllegalArgumentException 当 model 为 null 时抛出
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当必填字段为空时抛出
+   */
   @RedisLockable(
       prefix = "openid:",
       key = "#model.userId + '-' + #model.clientId",
@@ -49,6 +62,14 @@ public class OidcUserIdentityService implements BaseService<OidcUserIdentityEnti
     return oidcUserIdentityRepository.save(entity);
   }
 
+  /**
+   * 根据 UnionID 创建用户身份绑定记录，相同用户与主体标识的并发创建由 Redis 锁保护。
+   *
+   * @param model UnionID 创建信息
+   * @return 保存后的身份实体
+   * @throws IllegalArgumentException 当 model 为 null 时抛出
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 当必填字段为空时抛出
+   */
   @RedisLockable(
       prefix = "unionid:",
       key = "#model.userId + '-' + #model.subjectId",

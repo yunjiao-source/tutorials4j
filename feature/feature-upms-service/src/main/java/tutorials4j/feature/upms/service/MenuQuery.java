@@ -24,7 +24,7 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 菜单查询条件，封装菜单标识、父级、名称、路径、标题、启用状态及类型等筛选字段。
  *
  * @author YunJiao Yang
  */
@@ -46,6 +46,7 @@ public class MenuQuery extends BaseQuery<MenuEntity> {
   private Set<MenuType> typesIn;
   private Set<MenuType> typesNotIn;
 
+  /** 根据当前查询字段构建菜单筛选条件。 */
   @Override
   protected void addSpec() {
     addSpec(idEqual(id))

@@ -34,6 +34,11 @@ public class OptimisticLockerInterceptorCustomizer implements MybatisPlusInterce
     return 200;
   }
 
+  /**
+   * 返回该自定义器负责的内部拦截器类型。
+   *
+   * @return {@link OptimisticLockerInnerInterceptor} 类型
+   */
   @Override
   public Class<? extends InnerInterceptor> getInterceptorClass() {
     return OptimisticLockerInnerInterceptor.class;

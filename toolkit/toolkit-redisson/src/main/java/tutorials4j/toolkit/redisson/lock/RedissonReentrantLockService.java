@@ -11,15 +11,17 @@ import tutorials4j.toolkit.core.exception.CommonErrorCode;
 import tutorials4j.toolkit.core.function.ThrowingCallable;
 
 /**
- * TODO
+ * 可重入 Redisson 分布式锁服务，提供带等待时间的固定租约与看门狗自动续期两种加锁方式。
  *
  * @author YunJiao Yang
  */
 @Slf4j
 @RequiredArgsConstructor
 public class RedissonReentrantLockService {
+  /** 全局共享的锁服务实例，由自动装配注入 {@link RedissonClient}。 */
   public static final RedissonReentrantLockService instance = new RedissonReentrantLockService();
 
+  /** 未显式指定等待时间时使用的默认等待秒数。 */
   public static final int WAIT_SECONDS = 3;
 
   private static final Duration WAIT_TIME = Duration.ofSeconds(WAIT_SECONDS);
@@ -28,6 +30,11 @@ public class RedissonReentrantLockService {
   private volatile FixedLease fixedLease;
   private volatile AutoRenewal autoRenewal;
 
+  /**
+   * 获取固定租约加锁入口，首次访问时延迟创建。
+   *
+   * @return 固定租约加锁对象
+   */
   public FixedLease fixedLease() {
     if (fixedLease == null) {
       synchronized (this) {
@@ -40,6 +47,11 @@ public class RedissonReentrantLockService {
     return fixedLease;
   }
 
+  /**
+   * 获取看门狗自动续期加锁入口，首次访问时延迟创建。
+   *
+   * @return 自动续期加锁对象
+   */
   public AutoRenewal autoRenewal() {
     if (autoRenewal == null) {
       synchronized (this) {
@@ -63,6 +75,7 @@ public class RedissonReentrantLockService {
     }
   }
 
+  /** 固定租约加锁入口：在等待时间内尝试获取带过期时间的锁，获取失败时抛出业务异常，任务结束后释放锁。 */
   @RequiredArgsConstructor
   public class FixedLease {
     private final RedissonClient redissonClient;
@@ -79,6 +92,17 @@ public class RedissonReentrantLockService {
       return null;
     }
 
+    /**
+     * 在固定租约锁内执行带返回值的任务。
+     *
+     * @param lockKey 锁 key
+     * @param waitTime 获取锁的最长等待时间
+     * @param expireTime 锁的过期时间
+     * @param task 待执行任务
+     * @param <T> 返回值类型
+     * @return 任务返回值
+     * @throws Throwable 任务执行异常
+     */
     public <T> T doInLock(
         String lockKey, Duration waitTime, Duration expireTime, ThrowingCallable<T> task)
         throws Throwable {
@@ -101,6 +125,14 @@ public class RedissonReentrantLockService {
       }
     }
 
+    /**
+     * 在固定租约锁内执行任务。
+     *
+     * @param lockKey 锁 key
+     * @param waitTime 获取锁的最长等待时间
+     * @param expireTime 锁的过期时间
+     * @param task 待执行任务
+     */
     public void doInLock(String lockKey, Duration waitTime, Duration expireTime, Runnable task) {
       RLock lock = null;
       try {
@@ -121,16 +153,34 @@ public class RedissonReentrantLockService {
       }
     }
 
+    /**
+     * 使用默认等待时间在固定租约锁内执行带返回值的任务。
+     *
+     * @param lockKey 锁 key
+     * @param expireTime 锁的过期时间
+     * @param task 待执行任务
+     * @param <T> 返回值类型
+     * @return 任务返回值
+     * @throws Throwable 任务执行异常
+     */
     public <T> T doInLock(String lockKey, Duration expireTime, ThrowingCallable<T> task)
         throws Throwable {
       return doInLock(lockKey, WAIT_TIME, expireTime, task);
     }
 
+    /**
+     * 使用默认等待时间在固定租约锁内执行任务。
+     *
+     * @param lockKey 锁 key
+     * @param expireTime 锁的过期时间
+     * @param task 待执行任务
+     */
     public void doInLock(String lockKey, Duration expireTime, Runnable task) {
       doInLock(lockKey, WAIT_TIME, expireTime, task);
     }
   }
 
+  /** 看门狗自动续期加锁入口：在等待时间内尝试获取不指定租期的锁，获取失败时抛出业务异常，任务结束后释放锁。 */
   @RequiredArgsConstructor
   public class AutoRenewal {
     private final RedissonClient redissonClient;
@@ -145,6 +195,16 @@ public class RedissonReentrantLockService {
       return null;
     }
 
+    /**
+     * 在自动续期锁内执行带返回值的任务。
+     *
+     * @param lockKey 锁 key
+     * @param waitTime 获取锁的最长等待时间
+     * @param task 待执行任务
+     * @param <T> 返回值类型
+     * @return 任务返回值
+     * @throws Throwable 任务执行异常
+     */
     public <T> T doInLock(String lockKey, Duration waitTime, ThrowingCallable<T> task)
         throws Throwable {
       RLock lock = null;
@@ -165,6 +225,13 @@ public class RedissonReentrantLockService {
       }
     }
 
+    /**
+     * 在自动续期锁内执行任务。
+     *
+     * @param lockKey 锁 key
+     * @param waitTime 获取锁的最长等待时间
+     * @param task 待执行任务
+     */
     public void doInLock(String lockKey, Duration waitTime, Runnable task) {
       RLock lock = null;
       try {
@@ -184,10 +251,25 @@ public class RedissonReentrantLockService {
       }
     }
 
+    /**
+     * 使用默认等待时间在自动续期锁内执行带返回值的任务。
+     *
+     * @param lockKey 锁 key
+     * @param task 待执行任务
+     * @param <T> 返回值类型
+     * @return 任务返回值
+     * @throws Throwable 任务执行异常
+     */
     public <T> T doInLock(String lockKey, ThrowingCallable<T> task) throws Throwable {
       return doInLock(lockKey, WAIT_TIME, task);
     }
 
+    /**
+     * 使用默认等待时间在自动续期锁内执行任务。
+     *
+     * @param lockKey 锁 key
+     * @param task 待执行任务
+     */
     public void doInLock(String lockKey, Runnable task) {
       doInLock(lockKey, WAIT_TIME, task);
     }

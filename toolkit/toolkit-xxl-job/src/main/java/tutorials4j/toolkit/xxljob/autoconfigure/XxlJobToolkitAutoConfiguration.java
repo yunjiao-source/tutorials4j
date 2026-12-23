@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Bean;
 import tutorials4j.toolkit.xxljob.support.XxlJobSpringExecutorCustomizer;
 
 /**
- * TODO
+ * XXL-JOB 工具包自动装配，按配置属性创建并定制执行器。
  *
  * @author YunJiao Yang
  */
@@ -20,11 +20,19 @@ import tutorials4j.toolkit.xxljob.support.XxlJobSpringExecutorCustomizer;
   XxlJobProperties.class,
 })
 public class XxlJobToolkitAutoConfiguration {
+  /** 输出 XXL-JOB 工具包自动装配的跟踪日志。 */
   @PostConstruct
   public void postConstruct() {
     log.trace("[TOOLKIT-XXL-JOB] Xxl Job Toolkit Auto Configuration");
   }
 
+  /**
+   * 创建 XXL-JOB Spring 执行器，并按顺序应用所有定制器。
+   *
+   * @param properties XXL-JOB 配置属性
+   * @param customizers 执行器定制器提供者
+   * @return 已完成配置的执行器
+   */
   @Bean
   public XxlJobSpringExecutor xxlJobSpringExecutor(
       XxlJobProperties properties, ObjectProvider<XxlJobSpringExecutorCustomizer> customizers) {

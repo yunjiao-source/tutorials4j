@@ -4,8 +4,9 @@ import java.io.Serializable;
 import lombok.Data;
 
 /**
- * TODO
+ * 仅包含主键的视图对象基类。
  *
+ * @param <ID> 主键类型
  * @author Yun Jiao
  */
 @Data

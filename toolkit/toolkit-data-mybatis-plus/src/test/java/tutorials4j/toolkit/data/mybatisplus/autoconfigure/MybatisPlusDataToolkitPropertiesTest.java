@@ -21,6 +21,7 @@ class MybatisPlusDataToolkitPropertiesTest {
   private final ApplicationContextRunner contextRunner =
       new ApplicationContextRunner().withUserConfiguration(TestConfig.class);
 
+  /** 用于启用 {@link MybatisPlusDataToolkitProperties} 配置绑定的测试配置。 */
   @Configuration(proxyBeanMethods = false)
   @EnableConfigurationProperties(MybatisPlusDataToolkitProperties.class)
   static class TestConfig {}

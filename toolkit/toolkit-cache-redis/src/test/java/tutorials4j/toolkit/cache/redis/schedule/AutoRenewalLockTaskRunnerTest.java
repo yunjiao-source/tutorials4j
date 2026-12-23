@@ -47,6 +47,7 @@ class AutoRenewalLockTaskRunnerTest {
     RedisLockServiceTestFixture.resetLocks();
   }
 
+  /** 测试用自动续期锁任务执行器，记录执行参数并可按需抛出异常。 */
   static class TestRunner implements AutoRenewalLockTaskRunner {
     final List<Map<String, String>> executions = new ArrayList<>();
     boolean failing;

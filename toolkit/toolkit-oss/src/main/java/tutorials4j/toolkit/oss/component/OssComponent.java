@@ -14,7 +14,7 @@ import tutorials4j.toolkit.oss.OssErrorCode;
 import tutorials4j.toolkit.oss.autoconfigure.OssProperties;
 
 /**
- * TODO
+ * OSS 文件上传组件，基于 {@link FileStorageService} 完成文件上传并返回文件信息。
  *
  * @author Yun Jiao
  */
@@ -25,10 +25,27 @@ public class OssComponent {
   @Getter private final FileStorageService fileStorageService;
   private final OssProperties properties;
 
+  /**
+   * 使用默认上传参数上传文件。
+   *
+   * @param file 待上传文件
+   * @return 上传后的文件信息
+   * @throws IllegalArgumentException 文件为 {@code null} 时
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 上传失败时
+   */
   public FileInfo upload(MultipartFile file) {
     return upload(file, UploadParams.NOOP);
   }
 
+  /**
+   * 按指定上传参数上传文件，并在需要时生成图片缩略图。
+   *
+   * @param file 待上传文件
+   * @param uploadParams 上传参数
+   * @return 上传后的文件信息
+   * @throws IllegalArgumentException 文件或上传参数为 {@code null} 时
+   * @throws tutorials4j.toolkit.core.exception.ErrorCodeException 上传失败时
+   */
   public FileInfo upload(MultipartFile file, UploadParams uploadParams) {
     Assert.notNull(file, "file must not be null");
     Assert.notNull(uploadParams, "uploadParams must not be null");

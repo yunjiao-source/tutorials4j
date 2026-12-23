@@ -5,8 +5,12 @@ import java.util.List;
 import tutorials4j.toolkit.data.domain.Entity;
 
 /**
- * TODO
+ * 可写实体服务接口，在只读能力基础上提供保存与删除操作。
  *
+ * <p>各方法默认委托给底层 {@link BaseRepository} 执行。
+ *
+ * @param <E> 实体类型
+ * @param <ID> 主键类型
  * @author YunJiao Yang
  */
 public interface WriteableService<E extends Entity, ID extends Serializable>

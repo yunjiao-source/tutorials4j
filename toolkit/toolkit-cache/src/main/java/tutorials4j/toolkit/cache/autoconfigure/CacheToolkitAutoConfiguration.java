@@ -10,7 +10,7 @@ import tutorials4j.toolkit.cache.CacheManagerCreator;
 import tutorials4j.toolkit.cache.component.CacheManagerFactory;
 
 /**
- * TODO
+ * 缓存工具包的 Spring Boot 自动配置，收集缓存管理器创建器并注册缓存管理器工厂。
  *
  * @author YunJiao Yang
  */
@@ -18,11 +18,18 @@ import tutorials4j.toolkit.cache.component.CacheManagerFactory;
 @AutoConfiguration
 @EnableConfigurationProperties({CacheToolkitProperties.class})
 public class CacheToolkitAutoConfiguration {
+  /** 初始化时输出自动配置日志。 */
   @PostConstruct
   public void postConstruct() {
     log.trace("[TOOLKIT-CACHE] Cache Toolkit Auto Configuration");
   }
 
+  /**
+   * 创建并初始化缓存管理器工厂，注入所有缓存管理器创建器。
+   *
+   * @param creators 缓存管理器创建器提供者
+   * @return 缓存管理器工厂单例
+   */
   @Bean
   CacheManagerFactory cacheManagerFactory(ObjectProvider<CacheManagerCreator<?>> creators) {
     log.trace("[TOOLKIT-CACHE] Cache Manager Factory");

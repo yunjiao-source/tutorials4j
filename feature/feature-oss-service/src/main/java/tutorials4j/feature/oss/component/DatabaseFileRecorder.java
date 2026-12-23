@@ -16,7 +16,7 @@ import tutorials4j.feature.oss.service.FileDetailService;
 import tutorials4j.feature.oss.util.FileStorageSpringEntityConvert;
 
 /**
- * TODO
+ * 基于数据库实现的 x-file-storage 文件记录器，将文件及分片信息持久化到 OSS 相关数据表中。
  *
  * @author Yun Jiao
  */

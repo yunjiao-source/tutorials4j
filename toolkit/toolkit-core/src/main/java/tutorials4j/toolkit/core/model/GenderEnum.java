@@ -1,11 +1,13 @@
 package tutorials4j.toolkit.core.model;
 
 /**
- * TODO
+ * 性别枚举。
  *
  * @author YunJiao Yang
  */
 public enum GenderEnum {
+  /** 男 */
   male,
+  /** 女 */
   female;
 }

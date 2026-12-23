@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 class GsonUtilsTest {
   private static final GsonUtils GSON = GsonUtils.getInstance();
 
+  /** 序列化与反序列化测试用的用户数据对象 */
   static class User {
     private String name;
     private Integer age;

@@ -19,7 +19,7 @@ import tutorials4j.feature.upms.entity.AuthHistoryEntity;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 认证历史查询条件，封装用户、认证状态及创建时间范围等筛选字段。
  *
  * @author YunJiao Yang
  */
@@ -36,6 +36,7 @@ public class AuthHistoryQuery extends BaseQuery<AuthHistoryEntity> {
   private Instant createdTimeBegin;
   private Instant createdTimeEnd;
 
+  /** 根据当前查询字段构建认证历史筛选条件。 */
   @Override
   protected void addSpec() {
     addSpec(userIdEqual(userId))

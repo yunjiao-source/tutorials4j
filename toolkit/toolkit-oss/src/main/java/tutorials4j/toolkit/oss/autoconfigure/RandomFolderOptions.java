@@ -4,7 +4,7 @@ import cn.hutool.core.util.IdUtil;
 import lombok.Data;
 
 /**
- * TODO
+ * 随机目录生成配置，用于按配置生成上传对象的随机子目录路径。
  *
  * @author Yun Jiao
  */

@@ -22,7 +22,7 @@ import lombok.Setter;
 import tutorials4j.toolkit.core.model.YesNoEnum;
 
 /**
- * TODO
+ * 菜单实体，对应表 upms_menu，保存前端路由、菜单展示属性及角色关联，支持通过父级形成树形结构，并在持久化时维护完整标题。
  *
  * @author Yun Jiao
  */
@@ -33,20 +33,25 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
     name = "upms_menu",
     indexes = {@Index(name = "upms_menu_idx1", columnList = "parent_id")})
 public class MenuEntity extends UpmsEntity {
+  /** 父级菜单标识 */
   @Column(name = "parent_id", insertable = false, updatable = false)
   private String parentId;
 
+  /** 父级菜单 */
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "parent_id", foreignKey = @ForeignKey(name = "upms_menu_fk1"))
   private MenuEntity parent;
 
+  /** 路由路径 */
   @Column private String path;
 
+  /** 路由名称 */
   @Column private String name;
 
+  /** 路由组件 */
   @Column private String component;
 
-  /** */
+  /** 重定向地址 */
   @Column private String redirect;
 
   /** 类型：link-链接，embedded-内嵌，catalog-目录， button-按钮， menu-菜单 */
@@ -142,27 +147,33 @@ public class MenuEntity extends UpmsEntity {
   /** 标题名称 */
   @Column private String title;
 
+  /** 完整标题，由父级完整标题与当前标题拼接而成 */
   @Column private String fullTitle;
 
+  /** 子级菜单列表，按路由路径升序 */
   @OneToMany(mappedBy = "parent")
   @OrderBy("path ASC")
   private List<MenuEntity> children = new ArrayList<>();
 
+  /** 关联角色集合 */
   @ManyToMany(mappedBy = "menus")
   private Set<RoleEntity> roles = new HashSet<>();
 
+  /** 持久化前回调，填充默认启用状态并更新完整标题。 */
   @Override
   protected void prePersist() {
     super.prePersist();
     setFullTitleDefault();
   }
 
+  /** 更新前回调，更新完整标题。 */
   @Override
   protected void preUpdate() {
     super.preUpdate();
     setFullTitleDefault();
   }
 
+  /** 根据父级完整标题与当前标题计算并设置当前菜单的完整标题。 */
   protected void setFullTitleDefault() {
     if (parent != null) {
       fullTitle = parent.getFullTitle() + "/" + title;

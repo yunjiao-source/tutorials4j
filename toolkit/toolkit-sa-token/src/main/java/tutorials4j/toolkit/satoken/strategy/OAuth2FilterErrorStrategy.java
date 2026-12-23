@@ -10,7 +10,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
- * TODO
+ * 支持 Sa-Token OAuth2 异常的过滤器异常策略，访问令牌异常时返回未授权状态。
  *
  * @author YunJiao Yang
  */
@@ -18,10 +18,21 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class OAuth2FilterErrorStrategy extends CommonFilterErrorStrategy {
 
+  /**
+   * 创建 OAuth2 过滤器异常策略。
+   *
+   * @param tracer 链路追踪器
+   */
   public OAuth2FilterErrorStrategy(Tracer tracer) {
     super(tracer);
   }
 
+  /**
+   * 处理异常，访问令牌异常时返回未授权状态，其余交由父类处理。
+   *
+   * @param t 待处理的异常
+   * @return 问题详情
+   */
   @Override
   protected ProblemDetail handleThrowable(Throwable t) {
     if (t instanceof SaOAuth2Exception saOAuth2Exception) {

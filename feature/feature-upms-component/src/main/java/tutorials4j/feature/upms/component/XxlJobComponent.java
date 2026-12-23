@@ -8,7 +8,7 @@ import tutorials4j.feature.core.properties.UpmsFeatureProperties;
 import tutorials4j.feature.upms.service.AuthHistoryService;
 
 /**
- * TODO
+ * XXL-JOB 定时任务组件，提供清理过期认证历史数据等定时任务。
  *
  * @author Yun Jiao
  */
@@ -19,6 +19,7 @@ public class XxlJobComponent {
   private final UpmsFeatureProperties properties;
   private final AuthHistoryService authHistoryService;
 
+  /** 清理过期的认证历史数据，每次清理配置的最大条数，并循环执行直至没有数据可删或达到最大循环次数。 */
   @XxlJob("clearAuthHistoryExpiredData")
   public void clearAuthHistoryExpiredData() {
     if (log.isDebugEnabled()) {

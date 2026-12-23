@@ -12,7 +12,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import tutorials4j.toolkit.core.web.HandleException;
 
 /**
- * TODO
+ * Spring MVC 全局异常处理器，将静态资源未找到等异常转换为 {@link ProblemDetail} 响应。
  *
  * @author YunJiao Yang
  */
@@ -22,11 +22,22 @@ import tutorials4j.toolkit.core.web.HandleException;
 public class GlobalWebmvcExceptionHandler implements HandleException {
   private final Tracer tracer;
 
+  /**
+   * 处理静态资源未找到异常，返回 404 响应。
+   *
+   * @param e 静态资源未找到异常
+   * @return 问题详情
+   */
   @ExceptionHandler(NoResourceFoundException.class)
   public ProblemDetail handleNoResourceFoundException(NoResourceFoundException e) {
     return handleException(e, HttpStatus.NOT_FOUND);
   }
 
+  /**
+   * 返回链路追踪器。
+   *
+   * @return 链路追踪器
+   */
   @Override
   public Tracer getTrace() {
     return tracer;

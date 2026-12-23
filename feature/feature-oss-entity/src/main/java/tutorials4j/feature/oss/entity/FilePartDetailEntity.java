@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 import tutorials4j.toolkit.data.hibernate.domain.BaseIdEntity;
 
 /**
- * TODO
+ * 对象存储文件分片详情实体，映射 {@code oss_file_part_detail} 表，记录分片上传过程中每个分片的信息。
  *
  * @author Yun Jiao
  */

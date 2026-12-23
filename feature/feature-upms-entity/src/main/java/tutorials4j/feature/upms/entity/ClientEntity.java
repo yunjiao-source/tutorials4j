@@ -17,7 +17,7 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
 import tutorials4j.toolkit.data.convert.ListAttributeConverter;
 
 /**
- * TODO
+ * OAuth2 客户端实体，对应表 upms_client，保存应用的秘钥、授权范围、回调地址及 Token 配置等。
  *
  * @author YunJiao Yang
  */
@@ -86,6 +86,7 @@ public class ClientEntity extends UpmsEntity {
   @Enumerated(EnumType.STRING)
   private YesNoEnum isAutoConfirm;
 
+  /** 持久化前回调，填充缺省的客户端秘钥、自动确认标记及授权配置集合。 */
   @Override
   protected void prePersist() {
     super.prePersist();

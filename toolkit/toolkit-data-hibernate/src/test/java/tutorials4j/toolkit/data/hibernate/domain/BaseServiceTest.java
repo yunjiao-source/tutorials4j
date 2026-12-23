@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
  */
 @SuppressWarnings("unchecked")
 class BaseServiceTest {
+  /** 用于测试 {@link BaseService} 的实体子类。 */
   static class TestEntity extends BaseEntity<Long> {}
 
   private final BaseRepository<TestEntity, Long> repository = mock(BaseRepository.class);

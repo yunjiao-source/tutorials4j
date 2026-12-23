@@ -38,6 +38,7 @@ class GlobalWebfluxExceptionHandlerTest {
   private final GlobalWebfluxExceptionHandler handler = new GlobalWebfluxExceptionHandler(tracer);
   private final ServerWebExchange exchange = mock(ServerWebExchange.class);
 
+  /** 测试用表单对象，用于构造请求绑定异常。 */
   static class Form {
     private String name;
     private int age;
@@ -59,6 +60,7 @@ class GlobalWebfluxExceptionHandlerTest {
     }
   }
 
+  /** 测试用控制器，提供用于解析方法参数的方法签名。 */
   static class SampleController {
     public void handle(Form form) {}
   }

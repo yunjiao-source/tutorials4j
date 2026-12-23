@@ -15,7 +15,7 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 组织查询条件，封装根组织标识、父组织、名称及启用状态等筛选字段。
  *
  * @author Yun Jiao
  */
@@ -31,6 +31,7 @@ public class OrganizeQuery extends BaseQuery<OrganizeEntity> {
 
   private YesNoEnum enabled;
 
+  /** 根据当前查询字段构建组织筛选条件。 */
   @Override
   protected void addSpec() {
     addSpec(parentIdEqual(parentId))

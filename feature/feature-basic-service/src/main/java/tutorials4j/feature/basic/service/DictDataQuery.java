@@ -18,7 +18,7 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 字典数据查询条件，支持按根节点、父节点、名称、编码、描述、启用状态和所属字典类型过滤。
  *
  * @author Yun Jiao
  */
@@ -41,6 +41,7 @@ public class DictDataQuery extends BaseQuery<DictDataEntity> {
 
   private String dictTypeId;
 
+  /** 将当前查询字段组装为 JPA 查询条件。 */
   @Override
   protected void addSpec() {
     addSpec(YesNoEnum.isTrue(allRoot), allRoot())

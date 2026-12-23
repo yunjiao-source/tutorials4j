@@ -13,7 +13,7 @@ import tutorials4j.feature.basic.entity.CompanyEntity;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 公司查询条件，支持按公司名称、简称和公司类型过滤。
  *
  * @author Yun Jiao
  */
@@ -27,6 +27,7 @@ public class CompanyQuery extends BaseQuery<CompanyEntity> {
   private String shortName;
   private String companyType;
 
+  /** 将当前查询字段组装为 JPA 查询条件。 */
   @Override
   protected void addSpec() {
     addSpec(nameLike(name)).addSpec(shortNameLike(shortName)).addSpec(companyTypeLike(companyType));

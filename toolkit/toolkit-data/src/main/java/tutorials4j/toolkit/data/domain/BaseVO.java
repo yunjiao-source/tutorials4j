@@ -7,8 +7,9 @@ import lombok.Setter;
 import lombok.ToString;
 
 /**
- * TODO
+ * 视图对象基类，在主键之外补充创建与最后修改的审计信息。
  *
+ * @param <ID> 主键类型
  * @author Yun Jiao
  */
 @Getter

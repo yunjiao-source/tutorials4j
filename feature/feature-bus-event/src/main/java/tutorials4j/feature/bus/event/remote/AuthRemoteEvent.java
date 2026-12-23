@@ -6,16 +6,24 @@ import tutorials4j.toolkit.core.util.SecurityUtils;
 import tutorials4j.toolkit.json.util.JacksonUtils;
 
 /**
- * TODO
+ * 认证远程事件，将本地认证事件序列化后通过事件总线发送到其他服务。
  *
  * @author YunJiao Yang
  */
 public class AuthRemoteEvent extends BaseRemoteEvent {
 
+  /** 创建空的认证远程事件。 */
   public AuthRemoteEvent() {
     super();
   }
 
+  /**
+   * 创建认证远程事件。
+   *
+   * @param source 事件源
+   * @param originService 来源服务标识
+   * @param event 本地认证事件
+   */
   public AuthRemoteEvent(Object source, String originService, AuthEvent event) {
     super(new Object(), originService, DEFAULT_DESTINATION_FACTORY.getDestination(null));
     setData(JacksonUtils.instance.toJson(event));

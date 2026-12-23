@@ -10,7 +10,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import tutorials4j.feature.core.properties.UpmsFeatureProperties;
 
 /**
- * TODO
+ * UPMS 服务特性自动配置，启用异步与缓存，扫描服务组件并注册 UPMS 配置属性。
  *
  * @author YunJiao Yang
  */
@@ -23,6 +23,7 @@ import tutorials4j.feature.core.properties.UpmsFeatureProperties;
   UpmsFeatureProperties.class,
 })
 public class ServiceUpmsFeatureAutoConfiguration {
+  /** 输出 Trace 日志，标识 UPMS 服务特性自动配置已加载。 */
   @PostConstruct
   public void postConstruct() {
     log.trace("[TOOLKIT-FEATURE-UPMS-SERVICE] Service UPMS Feature Auto Configuration");

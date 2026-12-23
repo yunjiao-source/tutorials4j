@@ -14,7 +14,7 @@ import tutorials4j.toolkit.core.constant.PropertyConsts;
 import tutorials4j.toolkit.core.util.SpringUtils;
 
 /**
- * TODO
+ * {@link ToolkitAutoConfiguration} 单元测试：Bean 注册、属性绑定与线程池持有者初始化。
  *
  * @author YunJiao Yang
  */
@@ -81,6 +81,7 @@ class ToolkitAutoConfigurationTest {
         });
   }
 
+  /** 提供模拟 Tracer Bean 的测试配置。 */
   @Configuration(proxyBeanMethods = false)
   static class TracerTestConfig {
     @Bean

@@ -13,12 +13,18 @@ import tutorials4j.feature.oss.entity.FilePartDetailEntity;
 import tutorials4j.toolkit.json.util.JacksonUtils;
 
 /**
- * TODO
+ * x-file-storage 文件模型与 OSS 持久化实体之间的转换工具。
  *
  * @author Yun Jiao
  */
 public class FileStorageSpringEntityConvert {
 
+  /**
+   * 将文件信息转换为持久化实体，并将模型中的复杂属性序列化为 JSON 字符串。
+   *
+   * @param fileInfo 文件信息
+   * @return 文件详情实体
+   */
   public static FileDetailEntity convert(FileInfo fileInfo) {
     FileDetailEntity entity =
         BeanUtil.copyProperties(
@@ -40,6 +46,12 @@ public class FileStorageSpringEntityConvert {
     return entity;
   }
 
+  /**
+   * 将文件详情实体转换为文件信息，并将 JSON 字符串反序列化为模型属性。
+   *
+   * @param entity 文件详情实体
+   * @return 文件信息
+   */
   public static FileInfo convert(FileDetailEntity entity) {
     FileInfo info =
         BeanUtil.copyProperties(
@@ -61,6 +73,12 @@ public class FileStorageSpringEntityConvert {
     return info;
   }
 
+  /**
+   * 将分片信息转换为持久化实体，并将分片哈希信息序列化为 JSON 字符串。
+   *
+   * @param filePartInfo 分片信息
+   * @return 分片详情实体
+   */
   public static FilePartDetailEntity convert(FilePartInfo filePartInfo) {
     FilePartDetailEntity entity =
         BeanUtil.copyProperties(filePartInfo, FilePartDetailEntity.class, "hashInfo");
@@ -68,6 +86,12 @@ public class FileStorageSpringEntityConvert {
     return entity;
   }
 
+  /**
+   * 将分片详情实体转换为分片信息，并将分片哈希信息反序列化为模型属性。
+   *
+   * @param entity 分片详情实体
+   * @return 分片信息
+   */
   public static FilePartInfo convert(FilePartDetailEntity entity) {
     FilePartInfo info = BeanUtil.copyProperties(entity, FilePartInfo.class, "hashInfo");
     info.setHashInfo(jsonToHashInfo(entity.getHashInfo()));

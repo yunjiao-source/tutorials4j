@@ -122,6 +122,7 @@ class ErrorCodeExceptionTest {
         .isEqualTo(CustomErrorCodeException.class.getName());
   }
 
+  /** 测试用自定义错误码异常。 */
   static class CustomErrorCodeException extends ErrorCodeException {
     CustomErrorCodeException(ErrorCode errorCode) {
       super(errorCode);

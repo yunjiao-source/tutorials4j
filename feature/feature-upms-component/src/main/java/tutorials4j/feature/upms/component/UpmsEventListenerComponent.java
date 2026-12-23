@@ -12,7 +12,7 @@ import tutorials4j.feature.upms.service.AuthHistoryService;
 import tutorials4j.toolkit.core.util.SpringUtils;
 
 /**
- * TODO
+ * UPMS 事件监听组件，监听本地认证事件并记录认证历史，同时发布认证远程事件。
  *
  * @author YunJiao Yang
  */
@@ -23,6 +23,11 @@ public class UpmsEventListenerComponent {
   private final BusProperties busProperties;
   private final AuthHistoryService authHistoryService;
 
+  /**
+   * 异步处理本地认证事件：保存认证历史记录，并发布认证远程事件以通知其他服务。
+   *
+   * @param authEvent 本地认证事件
+   */
   @Async
   @EventListener
   public void loginEventHandler(AuthEvent authEvent) {

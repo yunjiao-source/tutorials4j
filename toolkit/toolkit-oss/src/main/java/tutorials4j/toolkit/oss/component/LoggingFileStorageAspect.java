@@ -50,14 +50,23 @@ import org.dromara.x.file.storage.core.upload.MultipartUploadSupportInfo;
 import org.dromara.x.file.storage.core.upload.UploadPartPretreatment;
 
 /**
- * TODO
+ * 文件存储日志切面，在文件上传、下载、复制、移动等操作前后输出调试日志。
  *
  * @author Yun Jiao
  */
 @Slf4j
 public class LoggingFileStorageAspect implements FileStorageAspect {
 
-  /** 上传，成功返回文件信息，失败返回 null */
+  /**
+   * 上传文件并记录操作前后日志。
+   *
+   * @param chain 上传切面链
+   * @param fileInfo 文件信息
+   * @param pre 上传预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 上传后的文件信息，失败时可能为 {@code null}
+   */
   @Override
   public FileInfo uploadAround(
       UploadAspectChain chain,
@@ -75,7 +84,13 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return fileInfo;
   }
 
-  /** 是否支持手动分片上传 */
+  /**
+   * 判断存储平台是否支持手动分片上传，并记录操作前后日志。
+   *
+   * @param chain 分片上传支持判断切面链
+   * @param fileStorage 存储平台
+   * @return 手动分片上传支持信息
+   */
   @Override
   public MultipartUploadSupportInfo isSupportMultipartUpload(
       IsSupportMultipartUploadAspectChain chain, FileStorage fileStorage) {
@@ -89,7 +104,16 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 手动分片上传-初始化，成功返回文件信息，失败返回 null */
+  /**
+   * 初始化手动分片上传并记录操作前后日志。
+   *
+   * @param chain 分片上传初始化切面链
+   * @param fileInfo 文件信息
+   * @param pre 分片上传初始化预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 初始化后的文件信息，失败时可能为 {@code null}
+   */
   @Override
   public FileInfo initiateMultipartUploadAround(
       InitiateMultipartUploadAspectChain chain,
@@ -107,7 +131,15 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return fileInfo;
   }
 
-  /** 手动分片上传-上传分片，成功返回文件信息 */
+  /**
+   * 上传手动分片，并记录操作前后日志。
+   *
+   * @param chain 分片上传切面链
+   * @param pre 分片上传预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 上传后的分片信息
+   */
   @Override
   public FilePartInfo uploadPart(
       UploadPartAspectChain chain,
@@ -124,7 +156,16 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return filePartInfo;
   }
 
-  /** 手动分片上传-完成 */
+  /**
+   * 完成手动分片上传并记录操作前后日志。
+   *
+   * @param chain 分片上传完成切面链
+   * @param pre 分片上传完成预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @param contentTypeDetect 内容类型探测器
+   * @return 完成后的文件信息
+   */
   @Override
   public FileInfo completeMultipartUploadAround(
       CompleteMultipartUploadAspectChain chain,
@@ -142,7 +183,15 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return fileInfo;
   }
 
-  /** 手动分片上传-取消 */
+  /**
+   * 取消手动分片上传并记录操作前后日志。
+   *
+   * @param chain 分片上传取消切面链
+   * @param pre 分片上传取消预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 取消后的文件信息
+   */
   @Override
   public FileInfo abortMultipartUploadAround(
       AbortMultipartUploadAspectChain chain,
@@ -159,7 +208,14 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return fileInfo;
   }
 
-  /** 手动分片上传-列举已上传的分片 */
+  /**
+   * 列举手动分片上传已上传的分片，并记录操作前后日志。
+   *
+   * @param chain 列举分片切面链
+   * @param pre 列举分片预处理参数
+   * @param fileStorage 存储平台
+   * @return 已上传分片信息列表
+   */
   @Override
   public FilePartInfoList listParts(
       ListPartsAspectChain chain, ListPartsPretreatment pre, FileStorage fileStorage) {
@@ -174,7 +230,15 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return list;
   }
 
-  /** 删除文件，成功返回 true */
+  /**
+   * 删除文件并记录操作前后日志。
+   *
+   * @param chain 删除切面链
+   * @param fileInfo 文件信息
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 删除成功返回 {@code true}
+   */
   @Override
   public boolean deleteAround(
       DeleteAspectChain chain,
@@ -191,7 +255,14 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 文件是否存在 */
+  /**
+   * 判断文件是否存在，并记录操作前后日志。
+   *
+   * @param chain 文件存在性判断切面链
+   * @param fileInfo 文件信息
+   * @param fileStorage 存储平台
+   * @return 文件存在返回 {@code true}
+   */
   @Override
   public boolean existsAround(ExistsAspectChain chain, FileInfo fileInfo, FileStorage fileStorage) {
     if (log.isDebugEnabled()) {
@@ -204,7 +275,14 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 下载文件 */
+  /**
+   * 下载文件并记录操作前后日志。
+   *
+   * @param chain 下载切面链
+   * @param fileInfo 文件信息
+   * @param fileStorage 存储平台
+   * @param consumer 输入流消费回调
+   */
   @Override
   public void downloadAround(
       DownloadAspectChain chain,
@@ -221,7 +299,14 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     }
   }
 
-  /** 下载缩略图文件 */
+  /**
+   * 下载缩略图文件并记录操作前后日志。
+   *
+   * @param chain 缩略图下载切面链
+   * @param fileInfo 文件信息
+   * @param fileStorage 存储平台
+   * @param consumer 输入流消费回调
+   */
   @Override
   public void downloadThAround(
       DownloadThAspectChain chain,
@@ -237,7 +322,13 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     }
   }
 
-  /** 是否支持对文件生成可以签名访问的 URL */
+  /**
+   * 判断存储平台是否支持生成签名访问 URL，并记录操作前后日志。
+   *
+   * @param chain 签名 URL 支持判断切面链
+   * @param fileStorage 存储平台
+   * @return 支持时返回 {@code true}
+   */
   @Override
   public boolean isSupportPresignedUrlAround(
       IsSupportPresignedUrlAspectChain chain, FileStorage fileStorage) {
@@ -251,7 +342,14 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 对文件生成可以签名访问的 URL，无法生成则返回 null */
+  /**
+   * 为文件生成签名访问 URL，并记录操作前后日志。
+   *
+   * @param chain 签名 URL 生成切面链
+   * @param pre 签名 URL 生成预处理参数
+   * @param fileStorage 存储平台
+   * @return 签名访问 URL 生成结果，无法生成时为 {@code null}
+   */
   @Override
   public GeneratePresignedUrlResult generatePresignedUrlAround(
       GeneratePresignedUrlAspectChain chain,
@@ -267,7 +365,15 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 对缩略图文件生成可以签名访问的 URL，无法生成则返回 null */
+  /**
+   * 为缩略图文件生成签名访问 URL，并记录操作前后日志。
+   *
+   * @param chain 缩略图签名 URL 生成切面链
+   * @param fileInfo 文件信息
+   * @param expiration 过期时间
+   * @param fileStorage 存储平台
+   * @return 签名访问 URL，无法生成时为 {@code null}
+   */
   @Override
   public String generateThPresignedUrlAround(
       GenerateThPresignedUrlAspectChain chain,
@@ -284,7 +390,13 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 是否支持文件的访问控制列表，一般情况下只有对象存储支持该功能 */
+  /**
+   * 判断存储平台是否支持文件访问控制列表，并记录操作前后日志。
+   *
+   * @param chain 访问控制列表支持判断切面链
+   * @param fileStorage 存储平台
+   * @return 支持时返回 {@code true}
+   */
   @Override
   public boolean isSupportAclAround(IsSupportAclAspectChain chain, FileStorage fileStorage) {
     if (log.isDebugEnabled()) {
@@ -297,7 +409,15 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 设置文件的访问控制列表，一般情况下只有对象存储支持该功能 */
+  /**
+   * 设置文件访问控制列表，并记录操作前后日志。
+   *
+   * @param chain 访问控制列表设置切面链
+   * @param fileInfo 文件信息
+   * @param acl 访问控制列表
+   * @param fileStorage 存储平台
+   * @return 设置成功返回 {@code true}
+   */
   @Override
   public boolean setFileAcl(
       SetFileAclAspectChain chain, FileInfo fileInfo, Object acl, FileStorage fileStorage) {
@@ -311,7 +431,15 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 设置缩略图文件的访问控制列表，一般情况下只有对象存储支持该功能 */
+  /**
+   * 设置缩略图文件访问控制列表，并记录操作前后日志。
+   *
+   * @param chain 缩略图访问控制列表设置切面链
+   * @param fileInfo 文件信息
+   * @param acl 访问控制列表
+   * @param fileStorage 存储平台
+   * @return 设置成功返回 {@code true}
+   */
   @Override
   public boolean setThFileAcl(
       SetThFileAclAspectChain chain, FileInfo fileInfo, Object acl, FileStorage fileStorage) {
@@ -325,7 +453,13 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 是否支持 Metadata */
+  /**
+   * 判断存储平台是否支持 Metadata，并记录操作前后日志。
+   *
+   * @param chain Metadata 支持判断切面链
+   * @param fileStorage 存储平台
+   * @return 支持时返回 {@code true}
+   */
   @Override
   public boolean isSupportMetadataAround(
       IsSupportMetadataAspectChain chain, FileStorage fileStorage) {
@@ -339,7 +473,13 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 是否支持同存储平台复制 */
+  /**
+   * 判断存储平台是否支持同平台复制，并记录操作前后日志。
+   *
+   * @param chain 同平台复制支持判断切面链
+   * @param fileStorage 存储平台
+   * @return 支持时返回 {@code true}
+   */
   @Override
   public boolean isSupportSameCopyAround(
       IsSupportSameCopyAspectChain chain, FileStorage fileStorage) {
@@ -353,7 +493,17 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 同存储平台复制，成功返回文件信息 */
+  /**
+   * 同存储平台复制文件并记录操作前后日志。
+   *
+   * @param chain 同平台复制切面链
+   * @param srcFileInfo 源文件信息
+   * @param destFileInfo 目标文件信息
+   * @param pre 复制预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 复制后的目标文件信息
+   */
   @Override
   public FileInfo sameCopyAround(
       SameCopyAspectChain chain,
@@ -372,7 +522,16 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return destFileInfo;
   }
 
-  /** 复制，成功返回文件信息 */
+  /**
+   * 复制文件并记录操作前后日志。
+   *
+   * @param chain 复制切面链
+   * @param srcFileInfo 源文件信息
+   * @param pre 复制预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 复制后的文件信息
+   */
   @Override
   public FileInfo copyAround(
       CopyAspectChain chain,
@@ -390,7 +549,13 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return srcFileInfo;
   }
 
-  /** 是否支持同存储平台移动 */
+  /**
+   * 判断存储平台是否支持同平台移动，并记录操作前后日志。
+   *
+   * @param chain 同平台移动支持判断切面链
+   * @param fileStorage 存储平台
+   * @return 支持时返回 {@code true}
+   */
   @Override
   public boolean isSupportSameMoveAround(
       IsSupportSameMoveAspectChain chain, FileStorage fileStorage) {
@@ -404,7 +569,17 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return res;
   }
 
-  /** 同存储平台移动，成功返回文件信息 */
+  /**
+   * 同存储平台移动文件并记录操作前后日志。
+   *
+   * @param chain 同平台移动切面链
+   * @param srcFileInfo 源文件信息
+   * @param destFileInfo 目标文件信息
+   * @param pre 移动预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 移动后的目标文件信息
+   */
   @Override
   public FileInfo sameMoveAround(
       SameMoveAspectChain chain,
@@ -424,7 +599,16 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return destFileInfo;
   }
 
-  /** 移动，成功返回文件信息 */
+  /**
+   * 移动文件并记录操作前后日志。
+   *
+   * @param chain 移动切面链
+   * @param srcFileInfo 源文件信息
+   * @param pre 移动预处理参数
+   * @param fileStorage 存储平台
+   * @param fileRecorder 文件记录器
+   * @return 移动后的文件信息
+   */
   @Override
   public FileInfo moveAround(
       MoveAspectChain chain,
@@ -442,7 +626,16 @@ public class LoggingFileStorageAspect implements FileStorageAspect {
     return srcFileInfo;
   }
 
-  /** 通过反射调用指定存储平台的方法 */
+  /**
+   * 通过反射调用指定存储平台的方法，并记录操作前后日志。
+   *
+   * @param chain 反射调用切面链
+   * @param fileStorage 存储平台
+   * @param method 方法名
+   * @param args 方法参数
+   * @param <T> 返回值类型
+   * @return 方法调用结果
+   */
   @Override
   public <T> T invoke(
       InvokeAspectChain chain, FileStorage fileStorage, String method, Object[] args) {

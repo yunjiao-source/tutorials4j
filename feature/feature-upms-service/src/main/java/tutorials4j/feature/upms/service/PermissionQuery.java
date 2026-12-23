@@ -18,7 +18,7 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 权限查询条件，封装关键字、编码、名称、描述、启用状态及保留标识等筛选字段。
  *
  * @author Yun Jiao
  */
@@ -40,6 +40,7 @@ public class PermissionQuery extends BaseQuery<PermissionEntity> {
 
   private YesNoEnum reserved;
 
+  /** 根据当前查询字段构建权限筛选条件。 */
   @Override
   protected void addSpec() {
     addSpec(

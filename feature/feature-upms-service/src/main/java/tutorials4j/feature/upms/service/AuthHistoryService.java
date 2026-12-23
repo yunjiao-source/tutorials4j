@@ -23,7 +23,7 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseService;
 import tutorials4j.toolkit.data.hibernate.domain.StringIdOnly;
 
 /**
- * TODO
+ * 认证历史业务服务，负责记录认证事件并清理过期历史数据。
  *
  * @author YunJiao Yang
  */
@@ -35,11 +35,21 @@ public class AuthHistoryService implements BaseService<AuthHistoryEntity, String
   private final UserRepository userRepository;
   private final UpmsFeatureProperties properties;
 
+  /**
+   * 获取认证历史仓储。
+   *
+   * @return 认证历史仓储
+   */
   @Override
   public BaseRepository<AuthHistoryEntity, String> getRepository() {
     return authHistoryRepository;
   }
 
+  /**
+   * 根据认证事件为已存在的用户记录认证历史，用户不存在时忽略。
+   *
+   * @param authEvent 认证事件
+   */
   @Transactional(rollbackFor = Exception.class)
   public void createByAuthEvent(AuthEvent authEvent) {
     String userId = authEvent.getUserId();
@@ -59,6 +69,11 @@ public class AuthHistoryService implements BaseService<AuthHistoryEntity, String
             });
   }
 
+  /**
+   * 清理超过保留期限的认证历史数据，单次最多处理配置的批量大小。
+   *
+   * @return 本次删除的记录数
+   */
   @Transactional(rollbackFor = Exception.class)
   public int clearExpireData() {
     ClearAuthHistoryOptions options = properties.getClearAuthHistory();

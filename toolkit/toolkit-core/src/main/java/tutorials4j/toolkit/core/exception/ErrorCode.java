@@ -1,11 +1,25 @@
 package tutorials4j.toolkit.core.exception;
 
 /**
+ * 错误码接口。
+ *
+ * <p>定义错误码与错误消息的获取方式，并提供创建携带当前错误码的 {@link ErrorCodeException} 的便捷方法。
+ *
  * @author YunJiao Yang
  */
 public interface ErrorCode {
+  /**
+   * 获取错误码。
+   *
+   * @return 错误码
+   */
   String getCode();
 
+  /**
+   * 获取错误消息。
+   *
+   * @return 错误消息
+   */
   String getMessage();
 
   /**

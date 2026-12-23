@@ -21,7 +21,7 @@ import tutorials4j.toolkit.satoken.func.CompositeSaParamFunction;
 import tutorials4j.toolkit.satoken.strategy.CompositeSaFilterAuthStrategy;
 
 /**
- * TODO
+ * Servlet Web 应用的 Sa-Token 安全工具包自动配置，装配 SaServletFilter、安全上下文过滤器， 并通过 WebMvc 配置注册 Sa-Token 拦截器。
  *
  * @author YunJiao Yang
  */
@@ -30,11 +30,20 @@ import tutorials4j.toolkit.satoken.strategy.CompositeSaFilterAuthStrategy;
 @ConditionalOnClass(SaServletFilter.class)
 @ConditionalOnWebApplication(type = Type.SERVLET)
 public class WebmvcSaTokenSecurityToolkitAutoConfiguration {
+  /** 启动时输出跟踪日志，标识 Servlet 版 Sa-Token 安全工具包自动配置已加载。 */
   @PostConstruct
   public void postConstruct() {
     log.trace("[TOOLKIT-SA-TOKEN] Webmvc Sa-Token Security Toolkit Auto Configuration");
   }
 
+  /**
+   * 创建 Sa-Token Servlet 过滤器，并应用配置中的包含/排除路由、鉴权策略、前置策略和异常处理策略。
+   *
+   * @param saFilterErrorStrategy 过滤器异常处理策略
+   * @param compositeSaFilterAuthStrategy 组合鉴权策略
+   * @param properties 安全工具包配置
+   * @return 配置完成的 Sa-Token Servlet 过滤器
+   */
   @Bean
   SaServletFilter saServletFilter(
       SaFilterErrorStrategy saFilterErrorStrategy,
@@ -51,6 +60,12 @@ public class WebmvcSaTokenSecurityToolkitAutoConfiguration {
         .setError(saFilterErrorStrategy);
   }
 
+  /**
+   * 创建安全上下文过滤器，并应用配置中的包含/排除路由。
+   *
+   * @param properties 安全工具包配置
+   * @return 安全上下文过滤器
+   */
   @Bean
   SecurityContextServletFilter securityContextServletFilter(
       SaTokenSecurityToolkitProperties properties) {
@@ -61,12 +76,18 @@ public class WebmvcSaTokenSecurityToolkitAutoConfiguration {
         .addExclude(options.getExcludeUrls().toArray(new String[0]));
   }
 
+  /** WebMvc 配置器，按配置的路径模式注册 Sa-Token 拦截器及其参数函数。 */
   @Configuration
   @RequiredArgsConstructor
   public static class SecurityToolkitWebMvcConfigurer implements WebMvcConfigurer {
     private final SaTokenSecurityToolkitProperties properties;
     private final CompositeSaParamFunction compositeSaParamFunction;
 
+    /**
+     * 注册 Sa-Token 拦截器，使用配置的参数函数与注解处理开关，并限定拦截路径范围。
+     *
+     * @param registry 拦截器注册表
+     */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
       InterceptorOptions options = properties.getInterceptor();

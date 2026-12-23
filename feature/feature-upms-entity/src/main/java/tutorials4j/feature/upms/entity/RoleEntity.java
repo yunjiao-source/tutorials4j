@@ -17,7 +17,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * TODO
+ * 角色实体，对应表 upms_role，保存角色编码、名称与描述，并维护与用户、权限、菜单及组织的关联关系。
  *
  * @author YunJiao Yang
  */
@@ -29,16 +29,21 @@ import lombok.Setter;
     indexes = {@Index(name = "upms_role_idx1", columnList = "code,enabled")},
     uniqueConstraints = {@UniqueConstraint(name = "upms_role_uni1", columnNames = "code")})
 public class RoleEntity extends UpmsEntity {
+  /** 角色编码 */
   @Column(nullable = false)
   private String code;
 
+  /** 角色名称 */
   @Column private String name;
 
+  /** 角色描述 */
   @Column private String description;
 
+  /** 关联用户集合 */
   @ManyToMany(mappedBy = "roles")
   private Set<UserEntity> users = new HashSet<>();
 
+  /** 关联权限集合 */
   @ManyToMany
   @JoinTable(
       name = "upms_role_permission",
@@ -61,6 +66,7 @@ public class RoleEntity extends UpmsEntity {
       })
   private Set<PermissionEntity> permissions = new HashSet<>();
 
+  /** 关联菜单集合 */
   @ManyToMany
   @JoinTable(
       name = "upms_role_menu",
@@ -81,6 +87,7 @@ public class RoleEntity extends UpmsEntity {
       })
   private Set<MenuEntity> menus = new HashSet<>();
 
+  /** 关联组织列表 */
   @ManyToMany
   @JoinTable(
       name = "upms_role_organize",

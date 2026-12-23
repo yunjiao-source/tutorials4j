@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
  */
 @SuppressWarnings("unchecked")
 class WriteableServiceTest {
+  /** 用于测试 {@link WriteableService} 的实体子类。 */
   static class TestEntity extends BaseEntity<Long> {}
 
   private final BaseRepository<TestEntity, Long> repository = mock(BaseRepository.class);

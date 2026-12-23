@@ -222,6 +222,7 @@ class GlobalWebExceptionHandlerTest {
     assertThat(handler.getTrace()).isSameAs(tracer);
   }
 
+  /** 用于校验异常测试的表单对象。 */
   static class SampleForm {
     @NotBlank(message = "不能为空")
     private String name;
@@ -246,6 +247,7 @@ class GlobalWebExceptionHandlerTest {
     }
   }
 
+  /** 用于重复校验消息合并测试的表单对象。 */
   static class DuplicatedForm {
     @NotBlank(message = "不能为空")
     @Size(min = 5, message = "长度不足")

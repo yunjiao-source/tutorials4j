@@ -1,7 +1,7 @@
 package tutorials4j.toolkit.data.domain;
 
 /**
- * TODO
+ * 带版本号的实体接口，用于乐观锁控制。
  *
  * @author YunJiao Yang
  */

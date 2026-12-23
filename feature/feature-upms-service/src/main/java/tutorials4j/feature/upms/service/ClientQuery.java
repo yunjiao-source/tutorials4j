@@ -18,7 +18,7 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 客户端查询条件，封装客户端标识、名称、主体标识及各项开关状态等筛选字段。
  *
  * @author YunJiao Yang
  */
@@ -36,6 +36,7 @@ public class ClientQuery extends BaseQuery<ClientEntity> {
   private YesNoEnum enabled;
   private YesNoEnum reserved;
 
+  /** 根据当前查询字段构建客户端筛选条件。 */
   @Override
   protected void addSpec() {
     addSpec(clientNameLike(clientName))

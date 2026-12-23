@@ -16,7 +16,7 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
 import tutorials4j.toolkit.data.hibernate.domain.BaseQuery;
 
 /**
- * TODO
+ * 系统配置查询条件，支持按名称、键、分类、描述和启用状态过滤。
  *
  * @author Yun Jiao
  */
@@ -32,6 +32,7 @@ public class ConfigQuery extends BaseQuery<ConfigEntity> {
   private String description;
   private YesNoEnum enabled;
 
+  /** 将当前查询字段组装为 JPA 查询条件。 */
   @Override
   protected void addSpec() {
     addSpec(nameLike(name))

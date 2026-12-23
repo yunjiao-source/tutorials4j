@@ -21,6 +21,7 @@ class SpringUtilsTest {
   private final ApplicationContextRunner contextRunner =
       new ApplicationContextRunner().withUserConfiguration(TestConfig.class);
 
+  /** 测试用 Spring 配置，注册示例 Bean 与事件监听器。 */
   @Configuration(proxyBeanMethods = false)
   @Import(SpringUtils.class)
   static class TestConfig {
@@ -37,6 +38,7 @@ class SpringUtilsTest {
     }
   }
 
+  /** 测试用应用事件，携带简单负载。 */
   static class SampleEvent extends ApplicationEvent {
     private final String payload;
 

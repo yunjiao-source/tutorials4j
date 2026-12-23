@@ -20,7 +20,8 @@ import org.springframework.util.ClassUtils;
 import tutorials4j.toolkit.webflux.component.GlobalWebfluxExceptionHandler;
 
 /**
- * TODO
+ * WebfluxToolkitAutoConfiguration 的自动配置测试：验证响应式 Web 应用下的处理器装配、Bean 回退、 自动配置清单加载以及非响应式 Web
+ * 场景下不装配等行为。
  *
  * @author YunJiao Yang
  */
@@ -133,6 +134,7 @@ public class WebfluxToolkitAutoConfigurationTest {
     return candidates.toArray(new Class<?>[0]);
   }
 
+  /** 提供自定义 GlobalWebfluxExceptionHandler Bean 的测试配置。 */
   @Configuration(proxyBeanMethods = false)
   static class CustomConfig {
     static final GlobalWebfluxExceptionHandler CUSTOM =

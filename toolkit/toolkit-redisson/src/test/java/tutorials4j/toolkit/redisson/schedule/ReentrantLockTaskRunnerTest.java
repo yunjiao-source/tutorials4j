@@ -49,6 +49,7 @@ class ReentrantLockTaskRunnerTest {
     RedissonLockServiceTestFixture.resetLocks();
   }
 
+  /** 自动续期可重入任务运行器的测试实现，记录任务执行并支持模拟任务失败。 */
   static class AutoRenewalRunner implements AutoRenewalReentrantLockTaskRunner {
     final List<Map<String, String>> executions = new ArrayList<>();
     boolean failing;
@@ -72,6 +73,7 @@ class ReentrantLockTaskRunnerTest {
     }
   }
 
+  /** 固定租约可重入任务运行器的测试实现，记录任务执行并支持模拟任务失败。 */
   static class FixedLeaseRunner implements FixedLeaseReentrantLockTaskRunner {
     final List<Map<String, String>> executions = new ArrayList<>();
     boolean failing;

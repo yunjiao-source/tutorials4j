@@ -30,6 +30,7 @@ class SpringdocToolkitAutoConfigurationTest {
       new ApplicationContextRunner()
           .withConfiguration(AutoConfigurations.of(SpringdocToolkitAutoConfiguration.class));
 
+  /** 测试用的自定义 OpenAPI 配置，用于验证用户自定义 Bean 时自动装配退让。 */
   @Configuration(proxyBeanMethods = false)
   static class CustomOpenApiConfig {
     static final OpenAPI CUSTOM = new OpenAPI().info(new Info());

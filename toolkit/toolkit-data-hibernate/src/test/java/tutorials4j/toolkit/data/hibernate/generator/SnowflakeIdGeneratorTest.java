@@ -55,6 +55,7 @@ class SnowflakeIdGeneratorTest {
         .isNotNull();
   }
 
+  /** 用于验证注解可标注在字段与方法上的示例实体。 */
   static class SampleEntity {
     @SnowflakeIdGenerator private Long id;
 

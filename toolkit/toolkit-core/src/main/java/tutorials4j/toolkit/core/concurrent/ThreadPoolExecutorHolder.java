@@ -10,17 +10,26 @@ import org.springframework.util.Assert;
 import tutorials4j.toolkit.core.autoconfigure.ThreadExecutionOptions;
 
 /**
- * TODO
+ * 普通线程池持有者。
+ *
+ * <p>以单例形式持有全局唯一的 {@link ThreadPoolExecutor}，负责按配置初始化线程池， 并在应用关闭时优雅关闭或强制关闭线程池。
  *
  * @author YunJiao Yang
  */
 @Slf4j
 public class ThreadPoolExecutorHolder {
+  /** 全局单例 */
   public static final ThreadPoolExecutorHolder instance = new ThreadPoolExecutorHolder();
 
   private ThreadExecutionOptions options;
   @Getter private volatile ThreadPoolExecutor executor;
 
+  /**
+   * 初始化线程池，重复调用不会改变已创建的线程池。
+   *
+   * @param options 线程池执行参数，不能为 null
+   * @throws IllegalArgumentException 当 options 为 null 时抛出
+   */
   public synchronized void initExecutor(ThreadExecutionOptions options) {
     Assert.notNull(options, "options must not be null");
     if (executor != null) {
@@ -50,6 +59,7 @@ public class ThreadPoolExecutorHolder {
             });
   }
 
+  /** 关闭线程池，根据配置决定是否等待线程池终结。 */
   public synchronized void shutdown() {
     if (executor == null) {
       return;
