@@ -4,7 +4,6 @@ import static tutorials4j.feature.upms.UpmsFeatureConsts.CACHEABLE_CLIENT;
 
 import java.util.Optional;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.stereotype.Repository;
 import tutorials4j.feature.upms.entity.ClientEntity;
 import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
 

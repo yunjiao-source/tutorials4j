@@ -1,7 +1,6 @@
 package tutorials4j.feature.oss.repository;
 
 import java.util.List;
-import org.springframework.stereotype.Repository;
 import tutorials4j.feature.oss.entity.FilePartDetailEntity;
 import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
 

@@ -1,7 +1,6 @@
 package tutorials4j.feature.upms.repository;
 
 import java.util.Optional;
-import org.springframework.stereotype.Repository;
 import tutorials4j.feature.upms.entity.OidcUserIdentityEntity;
 import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
 

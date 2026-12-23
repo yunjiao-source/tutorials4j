@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.Set;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Repository;
 import tutorials4j.feature.upms.entity.PermissionEntity;
 import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
 
