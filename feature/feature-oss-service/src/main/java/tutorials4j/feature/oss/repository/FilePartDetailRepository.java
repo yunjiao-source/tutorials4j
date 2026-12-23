@@ -10,7 +10,6 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
  *
  * @author Yun Jiao
  */
-@Repository
 public interface FilePartDetailRepository extends BaseRepository<FilePartDetailEntity, String> {
 
   /**

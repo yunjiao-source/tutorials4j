@@ -13,7 +13,6 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
  *
  * @author Yun Jiao
  */
-@Repository
 public interface DictTypeRepository extends BaseRepository<DictTypeEntity, String> {
 
   Optional<DictTypeEntity> findByCode(String code);

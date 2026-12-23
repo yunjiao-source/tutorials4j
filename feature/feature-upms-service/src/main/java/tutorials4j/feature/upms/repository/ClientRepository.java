@@ -13,7 +13,6 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
  *
  * @author YunJiao Yang
  */
-@Repository
 public interface ClientRepository extends BaseRepository<ClientEntity, String> {
   @Cacheable(value = CACHEABLE_CLIENT, key = "#clientId")
   Optional<ClientEntity> findByClientId(String clientId);

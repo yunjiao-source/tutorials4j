@@ -13,7 +13,6 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
  *
  * @author Yun Jiao
  */
-@Repository
 public interface CompanyRepository extends BaseRepository<CompanyEntity, String> {
 
   @Cacheable(value = CACHEABLE_COMPANY, key = "#organizeCode")

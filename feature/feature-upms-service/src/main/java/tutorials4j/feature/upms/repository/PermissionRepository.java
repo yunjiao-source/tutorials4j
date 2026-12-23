@@ -14,7 +14,6 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
  *
  * @author YunJiao Yang
  */
-@Repository
 public interface PermissionRepository extends BaseRepository<PermissionEntity, String> {
   @Query("select distinct t1 from PermissionEntity t1 left join fetch t1.roles  where t1.id = :id")
   Optional<PermissionEntity> findWithRolesById(@Param("id") String id);

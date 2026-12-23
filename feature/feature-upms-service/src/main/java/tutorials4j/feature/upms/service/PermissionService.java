@@ -8,6 +8,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
+import org.springframework.validation.annotation.Validated;
+
 import tutorials4j.feature.upms.entity.PermissionEntity;
 import tutorials4j.feature.upms.entity.RoleEntity;
 import tutorials4j.feature.upms.model.PermissionCreateDTO;
@@ -23,6 +25,7 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseService;
  */
 @Getter
 @Service
+@Validated
 @RequiredArgsConstructor
 public class PermissionService implements BaseService<PermissionEntity, String> {
   private final PermissionRepository permissionRepository;

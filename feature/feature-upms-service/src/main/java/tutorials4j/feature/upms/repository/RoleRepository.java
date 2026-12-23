@@ -15,7 +15,6 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
  *
  * @author YunJiao Yang
  */
-@Repository
 public interface RoleRepository extends BaseRepository<RoleEntity, String> {
   @Query("select distinct t1 from RoleEntity t1 left join fetch t1.users where t1.id = :id")
   Optional<RoleEntity> findWithUsersById(@Param("id") String id);

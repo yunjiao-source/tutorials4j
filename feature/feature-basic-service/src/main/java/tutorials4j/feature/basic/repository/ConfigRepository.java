@@ -11,7 +11,6 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
  *
  * @author Yun Jiao
  */
-@Repository
 public interface ConfigRepository extends BaseRepository<ConfigEntity, String> {
 
   Optional<ConfigEntity> findByCode(String code);

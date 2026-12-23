@@ -13,7 +13,6 @@ import tutorials4j.toolkit.data.hibernate.domain.BaseRepository;
  *
  * @author YunJiao Yang
  */
-@Repository
 public interface OrganizeRepository extends BaseRepository<OrganizeEntity, String> {
   @Override
   @EntityGraph(attributePaths = {"parent"})
