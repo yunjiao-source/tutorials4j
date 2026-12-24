@@ -1,5 +1,6 @@
 package tutorials4j.feature.basic.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.beans.BeanUtils;
@@ -11,22 +12,28 @@ import tutorials4j.feature.basic.entity.ConfigEntity;
  *
  * @author Yun Jiao
  */
+@Schema(description = "配置视图对象，包含系统配置信息及继承自 BasicVO 的保留标记、启用状态，并提供从 ConfigEntity 转换的方法。")
 @Getter
 @Setter
 public class ConfigVO extends BasicVO {
   /** 配置名称 */
+  @Schema(description = "配置名称", example = "站点名称")
   private String name;
 
   /** 配置编码 */
+  @Schema(description = "配置编码", example = "site.name")
   private String code;
 
   /** 配置值 */
+  @Schema(description = "配置值", example = "Tutorials4j")
   private String value;
 
   /** 配置分类 */
+  @Schema(description = "配置分类", example = "site")
   private String category;
 
   /** 配置描述 */
+  @Schema(description = "配置描述", example = "站点显示名称")
   private String description;
 
   /**

@@ -2,6 +2,7 @@ package tutorials4j.feature.upms.model;
 
 import cn.hutool.core.lang.tree.Tree;
 import cn.hutool.core.lang.tree.TreeUtil;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Collection;
 import java.util.List;
 import lombok.Getter;
@@ -17,31 +18,40 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
  *
  * @author Yun Jiao
  */
+@Schema(description = "组织视图对象，返回组织主键、父级、名称、简称、编码、排序值、分类、完整名称及直接父级组织；可由组织实体转换，并可作为树节点数据源。")
 @Getter
 @Setter
 public class OrganizeVO extends UpmsVO {
   /** 父级组织标识 */
+  @Schema(description = "父级组织标识；根组织为空", example = "1850000000000000000")
   private String parentId;
 
   /** 组织名称 */
+  @Schema(description = "组织名称", example = "研发部")
   private String name;
 
   /** 组织简称 */
+  @Schema(description = "组织简称", example = "研发")
   private String shortName;
 
   /** 组织编码 */
+  @Schema(description = "组织编码", example = "RD")
   private String code;
 
   /** 排序值 */
+  @Schema(description = "排序值", example = "1")
   private Integer ordered;
 
   /** 组织分类 */
+  @Schema(description = "组织分类：company-公司、department-部门", example = "department")
   private OrganizeCategory category;
 
   /** 完整名称 */
+  @Schema(description = "完整名称，由父级完整名称与当前名称以 / 拼接而成", example = "总公司/研发部")
   private String fullName;
 
   /** 父级组织 */
+  @Schema(description = "直接父级组织；仅分页查询通过 withParent 填充，且不递归填充其父级")
   private OrganizeVO parent;
 
   /**

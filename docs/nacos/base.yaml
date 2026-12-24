@@ -52,3 +52,10 @@ spring:
         base-url: lb://service-system
       oss:
         base-url: lb://service-oss
+
+springdoc:
+  default-flat-param-object: true
+  api-docs:
+    enabled: ${env.springdoc.enabled}              
+  swagger-ui:
+    enabled: ${env.springdoc.enabled}                  

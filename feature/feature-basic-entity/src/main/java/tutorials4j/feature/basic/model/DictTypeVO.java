@@ -2,6 +2,7 @@ package tutorials4j.feature.basic.model;
 
 import cn.hutool.core.lang.tree.Tree;
 import cn.hutool.core.lang.tree.TreeUtil;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,28 +16,36 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
  *
  * @author Yun Jiao
  */
+@Schema(description = "字典类型视图对象，包含字典类型信息及继承自 BasicVO 的保留标记、启用状态，并支持转换为树形结构。")
 @Getter
 @Setter
 public class DictTypeVO extends BasicVO {
   /** 父级字典类型标识 */
+  @Schema(description = "父级字典类型标识，空表示根节点", example = "2000")
   private String parentId;
 
   /** 字典类型名称 */
+  @Schema(description = "字典类型名称", example = "性别")
   private String name;
 
   /** 字典类型编码 */
+  @Schema(description = "字典类型编码", example = "gender")
   private String code;
 
   /** 字典类型描述 */
+  @Schema(description = "字典类型描述", example = "性别字典")
   private String description;
 
   /** 排序值 */
+  @Schema(description = "排序值", example = "1")
   private Integer ordered;
 
   /** 是否为树形字典类型 */
+  @Schema(description = "是否为树形字典类型，取值 yes/no", example = "no")
   private YesNoEnum isTree;
 
   /** 完整名称 */
+  @Schema(description = "完整名称，由父级完整名称与当前名称以 / 拼接，无父级时为当前名称", example = "基础字典/性别")
   private String fullName;
 
   /**

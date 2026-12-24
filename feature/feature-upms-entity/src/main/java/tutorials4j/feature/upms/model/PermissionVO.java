@@ -1,5 +1,6 @@
 package tutorials4j.feature.upms.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Collection;
 import java.util.List;
 import lombok.Getter;
@@ -15,14 +16,18 @@ import tutorials4j.feature.upms.entity.PermissionEntity;
  */
 @Getter
 @Setter
+@Schema(description = "权限视图对象，用于返回权限信息，并提供从实体转换的方法；继承 UpmsVO 的启用状态与保留标记及 BaseVO 的主键与审计字段。")
 public class PermissionVO extends UpmsVO {
   /** 权限编码 */
+  @Schema(description = "权限编码", example = "system:user:read")
   private String code;
 
   /** 权限名称 */
+  @Schema(description = "权限名称", example = "查看用户")
   private String name;
 
   /** 权限描述 */
+  @Schema(description = "权限描述", example = "允许查看用户列表与详情")
   private String description;
 
   /**

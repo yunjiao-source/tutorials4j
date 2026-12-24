@@ -10,7 +10,7 @@ management:
 #    port: 8081
 
   endpoints:
-    enabled-by-default: false # 全局默认关闭所有端点，白名单模式，强烈推荐
+    enabled-by-default: {env.management.enabled} # 全局默认关闭所有端点，白名单模式，强烈推荐
     web:
       base-path: /actuator
       exposure:
@@ -18,28 +18,17 @@ management:
 
   endpoint:
     health:
-      enabled: true
+      enabled: {env.management.enabled}
       # never：外网访问只返回 {"status":"UP"}，不泄露数据库、磁盘详情；生产首选
       # when‑authorized：认证后才展示完整详情
       show-details: never
     info:
-      enabled: true
-      # 高危端点显式关闭（即使不在include，也显式关闭更保险）
-    env:
-      enabled: false
-    heapdump:
-      enabled: false
-    shutdown:
-      enabled: false
-    loggers:
-      enabled: false
-    beans:
-      enabled: false
+      enabled: {env.management.enabled}
 
   info:
     # Boot 3.5 起 env 型 info 贡献者默认关闭，显式开启后 info.* 配置才会出现在 /actuator/info
     env:
-      enabled: true
+      enabled: {env.management.enabled}
 
   metrics:
     # 为所有指标增加 application 标签，多应用环境下便于筛选

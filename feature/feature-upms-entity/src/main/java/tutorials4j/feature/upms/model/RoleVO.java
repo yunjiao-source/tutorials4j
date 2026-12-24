@@ -1,5 +1,6 @@
 package tutorials4j.feature.upms.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Collection;
 import java.util.List;
 import lombok.Getter;
@@ -15,14 +16,20 @@ import tutorials4j.feature.upms.entity.RoleEntity;
  */
 @Getter
 @Setter
+@Schema(
+    description =
+        "角色视图对象，用于返回角色信息，并提供从实体转换的方法；继承 UpmsVO 的启用状态与保留标记及 BaseVO 的主键与审计字段，不包含权限、菜单与组织集合。")
 public class RoleVO extends UpmsVO {
   /** 角色编码 */
+  @Schema(description = "角色编码", example = "admin")
   private String code;
 
   /** 角色名称 */
+  @Schema(description = "角色名称", example = "管理员")
   private String name;
 
   /** 角色描述 */
+  @Schema(description = "角色描述", example = "包含所有权限")
   private String description;
 
   /**

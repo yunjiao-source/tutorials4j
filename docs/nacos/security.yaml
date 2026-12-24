@@ -3,8 +3,8 @@ tutorials4j:
     security:
       sa-token:
         filter:
-          include-urls: ${env.include-urls}
-          exclude-urls: ${env.exclude-urls}
+          include-urls: ${env.security.include-urls}
+          exclude-urls: ${env.security.exclude-urls}
           auth-strategies:
             - logging
 #            - blockUrls
@@ -16,8 +16,8 @@ tutorials4j:
             - optionsMethod
 
         interceptor:
-          include-path-patterns: ${env.exclude-urls}
-          exclude-path-patterns: ${env.include-urls}
+          include-path-patterns: ${env.security.include-urls}
+          exclude-path-patterns: ${env.security.exclude-urls}
           handle-annotation: false
 #          param-functions:
 #            - checkLogin

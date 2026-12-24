@@ -3,6 +3,7 @@ package tutorials4j.feature.upms.model;
 import cn.hutool.core.lang.Opt;
 import cn.hutool.core.lang.tree.Tree;
 import cn.hutool.core.lang.tree.TreeUtil;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -20,100 +21,132 @@ import tutorials4j.toolkit.core.model.YesNoEnum;
  *
  * @author Yun Jiao
  */
+@Schema(description = "菜单视图对象，返回菜单主键、父级、路由、组件、显示属性、标签页配置与元信息；可由菜单实体转换，并可作为树节点数据源。")
 @Getter
 @Setter
 public class MenuVO extends UpmsVO {
   /** 父级菜单标识 */
+  @Schema(description = "父级菜单标识；根菜单为空", example = "1850000000000000000")
   private String parentId;
 
   /** 路由路径 */
+  @Schema(description = "路由路径", example = "/system/menu")
   private String path;
 
   /** 路由名称 */
+  @Schema(description = "路由名称", example = "SystemMenu")
   private String name;
 
   /** 路由组件 */
+  @Schema(description = "路由组件", example = "/system/menu/index")
   private String component;
 
   /** 重定向地址 */
+  @Schema(description = "重定向地址", example = "/system/menu/list")
   private String redirect;
 
   /** 菜单类型 */
+  @Schema(description = "菜单类型：link-外链、embedded-内嵌页面、catalog-目录、button-按钮、menu-菜单", example = "menu")
   private MenuType type;
 
   /** 激活图标 */
+  @Schema(description = "激活图标", example = "carbon:home")
   private String activeIcon;
 
   /** 当前激活菜单路径 */
+  @Schema(description = "当前激活菜单路径", example = "/system/menu")
   private String activePath;
 
   /** 是否固定标签页 */
+  @Schema(description = "是否固定标签页", example = "yes")
   private YesNoEnum affixTab;
 
   /** 固定标签页排序值 */
+  @Schema(description = "固定标签页排序值", example = "1")
   private Integer affixTabOrder;
 
   /** 访问所需权限标识 */
+  @Schema(description = "访问所需权限标识", example = "Upms:Menu:List")
   private String authority;
 
   /** 徽标内容 */
+  @Schema(description = "徽标内容", example = "new")
   private String badge;
 
   /** 徽标类型 */
+  @Schema(description = "徽标类型：dot-小红点、normal-文本", example = "normal")
   private String badgeType;
 
   /** 徽标颜色 */
+  @Schema(description = "徽标颜色：default、destructive、primary、success、warning", example = "primary")
   private String badgeVariants;
 
   /** 子级是否在菜单中隐藏 */
+  @Schema(description = "子级是否在菜单中隐藏", example = "no")
   private YesNoEnum hideChildrenInMenu;
 
   /** 是否在面包屑中隐藏 */
+  @Schema(description = "是否在面包屑中隐藏", example = "no")
   private YesNoEnum hideInBreadcrumb;
 
   /** 是否在菜单中隐藏 */
+  @Schema(description = "是否在菜单中隐藏", example = "no")
   private YesNoEnum hideInMenu;
 
   /** 是否在标签页中隐藏 */
+  @Schema(description = "是否在标签页中隐藏", example = "no")
   private YesNoEnum hideInTab;
 
   /** 图标 */
+  @Schema(description = "图标", example = "carbon:menu")
   private String icon;
 
   /** 内嵌页面地址 */
+  @Schema(description = "内嵌页面地址", example = "https://example.com/embed")
   private String iframeSrc;
 
   /** 是否开启页面缓存 */
+  @Schema(description = "是否开启页面缓存", example = "no")
   private YesNoEnum keepAlive;
 
   /** 外链跳转路径 */
+  @Schema(description = "外链跳转路径", example = "https://example.com")
   private String link;
 
   /** 标签页最大打开数量 */
+  @Schema(description = "标签页最大打开数量", example = "5")
   private Integer maxNumOfOpenTab;
 
   /** 是否不使用基础布局 */
+  @Schema(description = "是否不使用基础布局", example = "no")
   private YesNoEnum noBasicLayout;
 
   /** 是否在新窗口打开 */
+  @Schema(description = "是否在新窗口打开", example = "no")
   private YesNoEnum openInNewWindow;
 
   /** 排序值 */
+  @Schema(description = "排序值", example = "1")
   private Integer order;
 
   /** 菜单携带参数 */
+  @Schema(description = "菜单携带参数", example = "id=1")
   private String query;
 
   /** 标题名称 */
+  @Schema(description = "标题名称", example = "菜单管理")
   private String title;
 
   /** 完整标题，由父级完整标题与当前标题拼接而成 */
+  @Schema(description = "完整标题，由父级完整标题与当前标题以 / 拼接而成", example = "系统管理/菜单管理")
   private String fullTitle;
 
   /** 启用状态 */
+  @Schema(description = "启用状态", example = "yes")
   private YesNoEnum enabled;
 
   /** 数据保留标记 */
+  @Schema(description = "数据保留标记；为 yes 时禁止删除", example = "no")
   private YesNoEnum reserved;
 
   /**

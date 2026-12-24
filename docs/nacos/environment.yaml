@@ -20,6 +20,13 @@ env:
     username: guest
     password: guest
 
-  include-urls: /**
-  exclude-urls: /favicon.ico,/.well-known/**,/webjars/**,/swagger-ui/*,/v3/api-docs,/v3/api-docs/swagger-config,/css/*,/js/*,/images/*,/openapi/*
+  security:
+    include-urls: /**
+    exclude-urls: /favicon.ico,/.well-known/**,/webjars/**,/swagger-ui/*,/v3/api-docs,/v3/api-docs/swagger-config,/css/*,/js/*,/images/*,/openapi/*
+
+  springdoc:
+    enabled: true
+
+  management:
+    enabled: true
 

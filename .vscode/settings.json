@@ -1,0 +1,10 @@
+{
+      "java.templates.typeComment": [
+        "/**",
+        " * TODO",
+        " *",
+        " * @author YunJiao Yang",
+        " */"
+  ],
+  "java.configuration.updateBuildConfiguration": "automatic"
+}
