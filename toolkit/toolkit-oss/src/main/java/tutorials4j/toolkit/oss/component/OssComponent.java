@@ -11,7 +11,6 @@ import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 import org.springframework.web.multipart.MultipartFile;
 import tutorials4j.toolkit.core.model.UploadParams;
@@ -24,7 +23,6 @@ import tutorials4j.toolkit.oss.autoconfigure.OssProperties;
  * @author Yun Jiao
  */
 @Slf4j
-@Component
 @RequiredArgsConstructor
 public class OssComponent {
   @Getter private final FileStorageService fileStorageService;
